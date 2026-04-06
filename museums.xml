@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mg:muzeler xmlns:mg="http://muzegezi.org/schema"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://muzegezi.org/schema schema.xsd"
+            version="1.0"
+            son_guncelleme="2025-04-01">
+
+  <!-- ============================================================
+       TÜRK MÜZELERİ VERİTABANI — museums.xml
+       Toplam kayıt: 12 müze
+       ============================================================ -->
+
+  <mg:muze id="MUZ001" aktif="true" onculuk="true">
+    <mg:ad>Anadolu Medeniyetleri Müzesi</mg:ad>
+    <mg:tur>arkeoloji</mg:tur>
+    <mg:konum>
+      <mg:sehir>Ankara</mg:sehir>
+      <mg:ilce>Ulus</mg:ilce>
+      <mg:adres>Gözcü Sokak No:2, Ulus, 06240 Altındağ/Ankara</mg:adres>
+      <mg:enlem>39.9415</mg:enlem>
+      <mg:boylam>32.8617</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 312 324 31 60</mg:telefon>
+    <mg:website>https://www.anadolumedeniyetlerimuzesi.gov.tr</mg:website>
+    <mg:kurulus_yili>1921</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">250</mg:giris_bedeli>
+    <mg:kapasite>500</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="08:30:00" kapanis="17:30:00">Açık</mg:sali>
+      <mg:carsamba acilis="08:30:00" kapanis="17:30:00">Açık</mg:carsamba>
+      <mg:persembe acilis="08:30:00" kapanis="17:30:00">Açık</mg:persembe>
+      <mg:cuma acilis="08:30:00" kapanis="17:30:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="08:30:00" kapanis="17:30:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="08:30:00" kapanis="17:30:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Dünya'nın en iyi arkeoloji müzelerinden biri olarak kabul edilen müze, Paleolitik Çağ'dan Osmanlı dönemine kadar Anadolu'nun 1 milyondan fazla yıllık tarihini sergilemektedir. Hitit, Frigya, Lidya ve Urartu uygarlıklarına ait eserler başlıca koleksiyonları oluşturmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>11</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ002" aktif="true" onculuk="false">
+    <mg:ad>Ankara Etnografya Müzesi</mg:ad>
+    <mg:tur>etnografya</mg:tur>
+    <mg:konum>
+      <mg:sehir>Ankara</mg:sehir>
+      <mg:ilce>Ulus</mg:ilce>
+      <mg:adres>Talat Paşa Bulvarı, Opera Meydanı, 06050 Altındağ/Ankara</mg:adres>
+      <mg:enlem>39.9358</mg:enlem>
+      <mg:boylam>32.8545</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 312 311 30 07</mg:telefon>
+    <mg:website>https://www.ankaraetnografyamuzesi.gov.tr</mg:website>
+    <mg:kurulus_yili>1930</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">100</mg:giris_bedeli>
+    <mg:kapasite>200</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="17:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="17:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="17:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="17:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Cumhuriyet döneminin ilk müzelerinden olan Ankara Etnografya Müzesi, Türk ve İslam sanatına ait el sanatları, silahlar, mücevherler ve tekstil koleksiyonuyla Anadolu kültürel mirasını yansıtmaktadır. Atatürk'ün naaşının 1938-1953 yılları arasında burada muhafaza edilmesiyle tarihi bir öneme de sahiptir.</mg:aciklama>
+    <mg:sergi_sayisi>8</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ003" aktif="true" onculuk="false">
+    <mg:ad>Ankara Resim ve Heykel Müzesi</mg:ad>
+    <mg:tur>sanat</mg:tur>
+    <mg:konum>
+      <mg:sehir>Ankara</mg:sehir>
+      <mg:ilce>Ulus</mg:ilce>
+      <mg:adres>Opera Meydanı, 06050 Altındağ/Ankara</mg:adres>
+      <mg:enlem>39.9354</mg:enlem>
+      <mg:boylam>32.8540</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 312 310 20 94</mg:telefon>
+    <mg:website>https://www.ankararesimheykel.gov.tr</mg:website>
+    <mg:kurulus_yili>1980</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">80</mg:giris_bedeli>
+    <mg:kapasite>150</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="17:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="17:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="17:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="17:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Cumhuriyet dönemi Türk resim ve heykel sanatının en kapsamlı koleksiyonlarından birini barındırmaktadır. Halil Paşa, Osman Hamdi Bey ve İbrahim Çallı gibi önemli Türk sanatçıların yapıtlarına ev sahipliği yapmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>6</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ004" aktif="true" onculuk="true">
+    <mg:ad>Topkapı Sarayı Müzesi</mg:ad>
+    <mg:tur>saray</mg:tur>
+    <mg:konum>
+      <mg:sehir>İstanbul</mg:sehir>
+      <mg:ilce>Fatih</mg:ilce>
+      <mg:adres>Cankurtaran Mah., 34122 Fatih/İstanbul</mg:adres>
+      <mg:enlem>41.0115</mg:enlem>
+      <mg:boylam>28.9839</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 212 512 04 80</mg:telefon>
+    <mg:website>https://www.millisaraylar.gov.tr/saraylar/topkapi</mg:website>
+    <mg:kurulus_yili>1924</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="">750</mg:giris_bedeli>
+    <mg:kapasite>5000</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="18:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="18:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="18:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="18:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="18:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="18:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Osmanlı İmparatorluğu'nun yaklaşık 400 yıl boyunca idari ve siyasi merkezi olan Topkapı Sarayı, 700.000'i aşkın eseriyle dünyanın en büyük saray müzelerinden biridir. Kutsal Emanetler Dairesi, Harem ve İmparatorluk Hazinesi en çok ziyaret edilen bölümleridir.</mg:aciklama>
+    <mg:sergi_sayisi>14</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ005" aktif="true" onculuk="true">
+    <mg:ad>İstanbul Arkeoloji Müzeleri</mg:ad>
+    <mg:tur>arkeoloji</mg:tur>
+    <mg:konum>
+      <mg:sehir>İstanbul</mg:sehir>
+      <mg:ilce>Fatih</mg:ilce>
+      <mg:adres>Alemdar Cad. Osman Hamdi Bey Yokuşu, 34122 Fatih/İstanbul</mg:adres>
+      <mg:enlem>41.0107</mg:enlem>
+      <mg:boylam>28.9812</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 212 520 77 40</mg:telefon>
+    <mg:website>https://www.istanbularkeoloji.gov.tr</mg:website>
+    <mg:kurulus_yili>1891</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">350</mg:giris_bedeli>
+    <mg:kapasite>800</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="19:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="19:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="19:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="19:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>1891'de Osman Hamdi Bey tarafından kurulan müze, İskender Lahdi ve Ağlayan Kadınlar Lahdi başta olmak üzere 1 milyondan fazla eserle Orta Doğu'nun en büyük arkeoloji müzesi unvanını taşımaktadır. Üç ayrı binadan oluşan kompleks Anadolu, Trakya ve çevre bölgelere ait antik eserleri barındırmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>10</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ006" aktif="true" onculuk="false">
+    <mg:ad>Türk ve İslam Eserleri Müzesi</mg:ad>
+    <mg:tur>karma</mg:tur>
+    <mg:konum>
+      <mg:sehir>İstanbul</mg:sehir>
+      <mg:ilce>Fatih</mg:ilce>
+      <mg:adres>Sultanahmet Meydanı No:46, 34122 Fatih/İstanbul</mg:adres>
+      <mg:enlem>41.0059</mg:enlem>
+      <mg:boylam>28.9757</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 212 518 18 05</mg:telefon>
+    <mg:website>https://www.tiem.gov.tr</mg:website>
+    <mg:kurulus_yili>1914</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">200</mg:giris_bedeli>
+    <mg:kapasite>300</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="17:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="17:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="17:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="17:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>8. yüzyıldan 20. yüzyıla uzanan döneme ait İslam sanatı eserlerini barındıran müze; halılar, el yazmaları, çini koleksiyonu ve etnografik objeler açısından dünya genelindeki en önemli koleksiyonlardan birine sahiptir. İbrahim Paşa Sarayı'nın tarihi yapısında hizmet vermektedir.</mg:aciklama>
+    <mg:sergi_sayisi>7</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ007" aktif="true" onculuk="false">
+    <mg:ad>Pera Müzesi</mg:ad>
+    <mg:tur>sanat</mg:tur>
+    <mg:konum>
+      <mg:sehir>İstanbul</mg:sehir>
+      <mg:ilce>Beyoğlu</mg:ilce>
+      <mg:adres>Meşrutiyet Cad. No:65, 34430 Beyoğlu/İstanbul</mg:adres>
+      <mg:enlem>41.0327</mg:enlem>
+      <mg:boylam>28.9771</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 212 334 99 00</mg:telefon>
+    <mg:website>https://www.peramuzesi.org.tr</mg:website>
+    <mg:kurulus_yili>2005</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="">220</mg:giris_bedeli>
+    <mg:kapasite>250</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="10:00:00" kapanis="19:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="10:00:00" kapanis="19:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="10:00:00" kapanis="19:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="10:00:00" kapanis="22:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="10:00:00" kapanis="19:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="12:00:00" kapanis="18:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Suna ve İnan Kıraç Vakfı tarafından kurulan Pera Müzesi, Osmanlı dönemi tablolarından çağdaş uluslararası sergilere geniş bir yelpazede koleksiyon sunmaktadır. Osman Hamdi Bey'in "Kaplumbağa Terbiyecisi" tablosunun kalıcı sergi olarak yer aldığı müze, İstanbul'un özel müzeciliğinde öncü bir konumdadır.</mg:aciklama>
+    <mg:sergi_sayisi>5</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ008" aktif="true" onculuk="true">
+    <mg:ad>Mevlana Müzesi</mg:ad>
+    <mg:tur>tarih</mg:tur>
+    <mg:konum>
+      <mg:sehir>Konya</mg:sehir>
+      <mg:ilce>Karatay</mg:ilce>
+      <mg:adres>Aziziye Mah. Mevlana Cad. No:1, 42030 Karatay/Konya</mg:adres>
+      <mg:enlem>37.8713</mg:enlem>
+      <mg:boylam>32.5050</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 332 351 12 15</mg:telefon>
+    <mg:website>https://www.mevlana.gov.tr</mg:website>
+    <mg:kurulus_yili>1926</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="">150</mg:giris_bedeli>
+    <mg:kapasite>600</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi acilis="09:00:00" kapanis="17:30:00">Açık</mg:pazartesi>
+      <mg:sali acilis="09:00:00" kapanis="17:30:00">Açık</mg:sali>
+      <mg:carsamba acilis="09:00:00" kapanis="17:30:00">Açık</mg:carsamba>
+      <mg:persembe acilis="09:00:00" kapanis="17:30:00">Açık</mg:persembe>
+      <mg:cuma acilis="09:00:00" kapanis="17:30:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="09:00:00" kapanis="17:30:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="09:00:00" kapanis="17:30:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Mevlana Celaleddin-i Rumi'nin türbesinin bulunduğu yapı, aynı zamanda Mevlevihane olarak işlev görmüş ve 1926'da müzeye dönüştürülmüştür. El yazmaları, müzik aletleri, dini eserler ve Selçuklu dönemi halıları öne çıkan koleksiyonlar arasındadır. Yılda 3 milyonun üzerinde ziyaretçisiyle Türkiye'nin en çok ziyaret edilen müzelerinden biridir.</mg:aciklama>
+    <mg:sergi_sayisi>9</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ009" aktif="true" onculuk="false">
+    <mg:ad>Troya Müzesi</mg:ad>
+    <mg:tur>arkeoloji</mg:tur>
+    <mg:konum>
+      <mg:sehir>Çanakkale</mg:sehir>
+      <mg:ilce>Tevfikiye</mg:ilce>
+      <mg:adres>Tevfikiye Köyü, 17100 Çanakkale</mg:adres>
+      <mg:enlem>39.9572</mg:enlem>
+      <mg:boylam>26.2388</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 286 283 06 36</mg:telefon>
+    <mg:website>https://www.troyamuzesi.gov.tr</mg:website>
+    <mg:kurulus_yili>2018</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">300</mg:giris_bedeli>
+    <mg:kapasite>400</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="08:00:00" kapanis="19:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="08:00:00" kapanis="19:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="08:00:00" kapanis="19:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="08:00:00" kapanis="19:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="08:00:00" kapanis="19:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="08:00:00" kapanis="19:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>2018 yılında UNESCO Dünya Mirası listesindeki Troya Antik Kenti'nin yanı başında açılan modern müze, 40.000 yıllık Çanakkale tarihini ve efsanevi Troya Savaşı'nın arkeolojik bulgularını sergilemektedir. Mimari ödülleri ve interaktif sergi anlayışıyla Türkiye müzeciliğinde çağdaş bir örnek oluşturmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>7</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ010" aktif="true" onculuk="false">
+    <mg:ad>Hatay Arkeoloji Müzesi</mg:ad>
+    <mg:tur>arkeoloji</mg:tur>
+    <mg:konum>
+      <mg:sehir>Hatay</mg:sehir>
+      <mg:ilce>Antakya</mg:ilce>
+      <mg:adres>Gündüz Cad. No:1, 31040 Antakya/Hatay</mg:adres>
+      <mg:enlem>36.2064</mg:enlem>
+      <mg:boylam>36.1602</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 326 214 61 68</mg:telefon>
+    <mg:website>https://www.hatayarkeoloji.gov.tr</mg:website>
+    <mg:kurulus_yili>1948</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">150</mg:giris_bedeli>
+    <mg:kapasite>350</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="08:00:00" kapanis="17:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="08:00:00" kapanis="17:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="08:00:00" kapanis="17:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="08:00:00" kapanis="17:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="08:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="08:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Dünyanın en büyük mozaik koleksiyonuna ev sahipliği yapan müze, Roma, Bizans ve Antik dönemlere ait 1.400'den fazla mozaik parçasını sergilemektedir. Antiocheia antik kentine ait buluntular, Antakya'nın çok kültürlü tarihini yansıtan eserlerle birlikte sunulmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>8</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ011" aktif="true" onculuk="false">
+    <mg:ad>Efes Müzesi</mg:ad>
+    <mg:tur>arkeoloji</mg:tur>
+    <mg:konum>
+      <mg:sehir>İzmir</mg:sehir>
+      <mg:ilce>Selçuk</mg:ilce>
+      <mg:adres>Uğur Mumcu Cad. No:40, 35920 Selçuk/İzmir</mg:adres>
+      <mg:enlem>37.9502</mg:enlem>
+      <mg:boylam>27.3685</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 232 892 60 10</mg:telefon>
+    <mg:website>https://www.efesmuzesi.gov.tr</mg:website>
+    <mg:kurulus_yili>1929</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="Pazar">200</mg:giris_bedeli>
+    <mg:kapasite>400</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi kapali="true" acilis="00:00:00" kapanis="00:00:00">Kapalı</mg:pazartesi>
+      <mg:sali acilis="08:30:00" kapanis="17:30:00">Açık</mg:sali>
+      <mg:carsamba acilis="08:30:00" kapanis="17:30:00">Açık</mg:carsamba>
+      <mg:persembe acilis="08:30:00" kapanis="17:30:00">Açık</mg:persembe>
+      <mg:cuma acilis="08:30:00" kapanis="17:30:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="08:30:00" kapanis="17:30:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="08:30:00" kapanis="17:30:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>Efes Antik Kenti kazılarından elde edilen başyapıtlara ev sahipliği yapan müze, Artemis tapınağına ait mermer heykeller, Roma dönemi fildişi frizi ve Eros koleksiyonuyla öne çıkmaktadır. UNESCO Dünya Mirası listesindeki kentin en önemli ziyaret noktalarından biridir.</mg:aciklama>
+    <mg:sergi_sayisi>9</mg:sergi_sayisi>
+  </mg:muze>
+
+  <mg:muze id="MUZ012" aktif="true" onculuk="false">
+    <mg:ad>Kapadokya Açık Hava Müzesi (Göreme)</mg:ad>
+    <mg:tur>tarih</mg:tur>
+    <mg:konum>
+      <mg:sehir>Nevşehir</mg:sehir>
+      <mg:ilce>Göreme</mg:ilce>
+      <mg:adres>Müze Cad., 50180 Göreme/Nevşehir</mg:adres>
+      <mg:enlem>38.6431</mg:enlem>
+      <mg:boylam>34.8295</mg:boylam>
+    </mg:konum>
+    <mg:telefon>+90 384 271 21 67</mg:telefon>
+    <mg:website>https://www.goreme.gov.tr</mg:website>
+    <mg:kurulus_yili>1958</mg:kurulus_yili>
+    <mg:giris_bedeli para_birimi="TRY" ucretsiz_gun="">400</mg:giris_bedeli>
+    <mg:kapasite>1000</mg:kapasite>
+    <mg:calisma_gunleri>
+      <mg:pazartesi acilis="08:00:00" kapanis="17:00:00">Açık</mg:pazartesi>
+      <mg:sali acilis="08:00:00" kapanis="17:00:00">Açık</mg:sali>
+      <mg:carsamba acilis="08:00:00" kapanis="17:00:00">Açık</mg:carsamba>
+      <mg:persembe acilis="08:00:00" kapanis="17:00:00">Açık</mg:persembe>
+      <mg:cuma acilis="08:00:00" kapanis="17:00:00">Açık</mg:cuma>
+      <mg:cumartesi acilis="08:00:00" kapanis="17:00:00">Açık</mg:cumartesi>
+      <mg:pazar acilis="08:00:00" kapanis="17:00:00">Açık</mg:pazar>
+    </mg:calisma_gunleri>
+    <mg:aciklama>UNESCO Dünya Mirası listesinde yer alan Göreme Açık Hava Müzesi, peribacaları içine oyulmuş kaya kiliseleri ve Bizans dönemi fresklerini barındırmaktadır. 10-12. yüzyıllara tarihlenen manastır kompleksi, erken Hristiyan ikonografisinin en iyi korunmuş örneklerine ev sahipliği yapmaktadır.</mg:aciklama>
+    <mg:sergi_sayisi>12</mg:sergi_sayisi>
+  </mg:muze>
+
+</mg:muzeler>

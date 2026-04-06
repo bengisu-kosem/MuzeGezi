@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MüzeGezi — Türkiye Müze Keşif ve Grup Gezi Platformu</title>
+  <link rel="meta" type="text/turtle" title="MüzeGezi RDF Verisi" href="data.ttl"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clay:        #C07050;
+      --clay-l:      #E09070;
+      --clay-bg:     #FAF0E8;
+      --navy:        #1C2B48;
+      --navy-l:      #2C4470;
+      --cream:       #F6EFE4;
+      --cream-d:     #EDE3D4;
+      --stone:       #8C7560;
+      --stone-l:     #B5A490;
+      --white:       #FDFBF8;
+      --text:        #1A1714;
+      --text-m:      #5C5248;
+      --text-l:      #9C9088;
+      --border:      #DDD5C8;
+      --border-l:    #EDE8E0;
+      --green:       #3A6E50;
+      --green-bg:    #EBF5EF;
+      --red:         #A83030;
+      --red-bg:      #FAEAEA;
+      --amber:       #8A5A18;
+      --amber-bg:    #FDF2E0;
+      --r:           8px;
+      --r-l:         14px;
+      --shadow:      0 2px 12px rgba(28,43,72,.06);
+      --shadow-l:    0 8px 32px rgba(28,43,72,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 5vw;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,.2);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; gap: 32px;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--white); white-space: nowrap;
+      text-decoration: none; letter-spacing: -.3px;
+    }
+    .logo span { color: var(--clay-l); }
+    nav { display: flex; gap: 4px; flex: 1; }
+    .nav-btn {
+      padding: 6px 16px; border-radius: 6px;
+      border: none; background: transparent;
+      color: rgba(255,255,255,.55);
+      font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all .2s; white-space: nowrap;
+    }
+    .nav-btn:hover  { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-btn.active { background: var(--clay); color: #fff; }
+    .header-search {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px; padding: 0 12px;
+      flex: 1; max-width: 280px;
+    }
+    .header-search svg { color: rgba(255,255,255,.4); flex-shrink: 0; }
+    .header-search input {
+      background: transparent; border: none; outline: none;
+      color: #fff; font-family: 'Outfit',sans-serif; font-size: 14px;
+      width: 100%; padding: 8px 0;
+    }
+    .header-search input::placeholder { color: rgba(255,255,255,.35); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-l) 60%, #3A5080 100%);
+      padding: 64px 5vw;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L30 0 L60 30 L30 60Z' fill='none' stroke='rgba(255,255,255,.03)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+    }
+    .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; }
+    .hero h1 {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700; color: #fff;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero h1 em { color: var(--clay-l); font-style: italic; }
+    .hero p { color: rgba(255,255,255,.65); font-size: 17px; max-width: 540px; font-weight: 300; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap;
+    }
+    .hero-stat { color: #fff; }
+    .hero-stat strong { display: block; font-size: 28px; font-weight: 600; font-family: 'Cormorant Garant', serif; }
+    .hero-stat span { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ── FILTERS ── */
+    .filters-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5vw; display: none;
+    }
+    .filters-bar.visible { display: block; }
+    .filters-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 12px; color: var(--text-l); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+    .filter-chip {
+      padding: 5px 14px; border-radius: 20px;
+      border: 1px solid var(--border); background: transparent;
+      font-family: 'Outfit',sans-serif; font-size: 13px; color: var(--text-m);
+      cursor: pointer; transition: all .15s;
+    }
+    .filter-chip:hover  { border-color: var(--clay); color: var(--clay); }
+    .filter-chip.active { background: var(--clay); border-color: var(--clay); color: #fff; }
+    .filter-sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+
+    /* ── MAIN CONTENT ── */
+    main { padding: 40px 5vw 80px; }
+    .content-inner { max-width: 1280px; margin: 0 auto; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 32px; font-weight: 700; color: var(--navy);
+    }
+    .section-count { font-size: 13px; color: var(--text-l); font-weight: 400; margin-left: 8px; }
+    .dl-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 8px;
+      background: transparent; border: 1px solid var(--border);
+      font-family: 'Outfit',sans-serif; font-size: 13px; color: var(--text-m);
+      cursor: pointer; transition: all .15s; text-decoration: none;
+    }
+    .dl-btn:hover { border-color: var(--clay); color: var(--clay); background: var(--clay-bg); }
+
+    /* ── MUSEUM CARDS ── */
+    .museum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .museum-card {
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-l);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: var(--shadow);
+    }
+    .museum-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-l); }
+    .museum-card-thumb {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garant', serif;
+      font-size: 48px; font-weight: 700;
+      color: rgba(255,255,255,.8);
+      position: relative; overflow: hidden;
+    }
+    .museum-card-body { padding: 16px 18px 18px; }
+    .museum-card-type {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em;
+      padding: 3px 9px; border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .museum-card-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 20px; font-weight: 700; color: var(--navy);
+      line-height: 1.2; margin-bottom: 6px;
+    }
+    .museum-card-city {
+      font-size: 13px; color: var(--text-l);
+      display: flex; align-items: center; gap: 5px; margin-bottom: 12px;
+    }
+    .museum-card-meta {
+      display: flex; gap: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border-l);
+      font-size: 12px; color: var(--text-m);
+    }
+    .museum-card-meta span { display: flex; align-items: center; gap: 4px; }
+    .badge-featured {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(192,112,80,.9); color: #fff;
+      font-size: 10px; font-weight: 600; padding: 3px 8px;
+      border-radius: 10px; text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    /* ── EVENT CARDS ── */
+    .event-list { display: flex; flex-direction: column; gap: 14px; }
+    .event-card {
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-l);
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: box-shadow .2s, border-color .2s;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 18px; align-items: start;
+    }
+    .event-card:hover { box-shadow: var(--shadow-l); border-color: var(--border); }
+    .event-date-box {
+      background: var(--navy);
+      border-radius: 10px; padding: 10px;
+      text-align: center; color: #fff;
+      flex-shrink: 0;
+    }
+    .event-date-box .day   { font-size: 26px; font-weight: 700; font-family: 'Cormorant Garant',serif; line-height: 1; }
+    .event-date-box .month { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+    .event-card-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 18px; font-weight: 700; color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .event-card-museum { font-size: 13px; color: var(--clay); font-weight: 500; margin-bottom: 8px; }
+    .event-card-info { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-m); }
+    .event-card-info span { display: flex; align-items: center; gap: 4px; }
+    .capacity-bar-wrap { margin-top: 10px; }
+    .capacity-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-l); margin-bottom: 4px; }
+    .capacity-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .capacity-bar-fill { height: 100%; border-radius: 2px; transition: width .4s; }
+    .event-card-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .event-votes { font-size: 12px; color: var(--text-l); display: flex; align-items: center; gap: 4px; }
+
+    /* ── REVIEW CARDS ── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-l);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .review-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 600; flex-shrink: 0;
+      background: var(--cream-d); color: var(--stone);
+    }
+    .review-author { font-weight: 500; font-size: 14px; color: var(--navy); }
+    .review-museum { font-size: 12px; color: var(--clay); margin-top: 1px; }
+    .stars { display: flex; gap: 2px; margin-bottom: 8px; }
+    .star { color: var(--clay-l); font-size: 14px; }
+    .star.empty { color: var(--border); }
+    .review-title { font-family: 'Cormorant Garant',serif; font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .review-text { font-size: 13px; color: var(--text-m); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    .review-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-l); font-size: 12px; color: var(--text-l); }
+    .helpful-btn { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--border); background: transparent; font-size: 12px; color: var(--text-m); cursor: pointer; transition: all .15s; font-family:'Outfit',sans-serif; }
+    .helpful-btn:hover { border-color: var(--clay); color: var(--clay); }
+
+    /* ── STATUS BADGES ── */
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 10px;
+      letter-spacing: .04em; white-space: nowrap;
+    }
+    .badge-acik    { background: var(--green-bg); color: var(--green); }
+    .badge-dolu    { background: var(--red-bg); color: var(--red); }
+    .badge-tamam   { background: var(--cream-d); color: var(--stone); }
+    .badge-iptal   { background: var(--red-bg); color: var(--red); opacity: .7; }
+    .tur-arkeoloji { background: #EBF0FA; color: #2C4A8C; }
+    .tur-sanat     { background: #FAF0F5; color: #8C3060; }
+    .tur-tarih     { background: #F5F0E8; color: #5C4020; }
+    .tur-saray     { background: #FAEBD7; color: #7A4010; }
+    .tur-karma     { background: #F0F5EE; color: #3A5C2C; }
+    .tur-etnografya{ background: #F5EEFA; color: #5C2C8C; }
+    .tur-bilim     { background: #EAF5FA; color: #1A5C7A; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(15,20,35,.6);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 680px; width: 100%;
+      max-height: 85vh; overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,.25);
+      transform: translateY(12px);
+      transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-header {
+      padding: 28px 32px 0;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: none; background: var(--cream-d); color: var(--text-m);
+      cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background .15s;
+    }
+    .modal-close:hover { background: var(--border); }
+    .modal-body { padding: 20px 32px 32px; }
+    .modal-thumb {
+      height: 180px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garant',serif; font-size: 64px; font-weight: 700;
+      color: rgba(255,255,255,.7); margin-bottom: 20px; overflow: hidden;
+    }
+    .modal-section { margin-bottom: 20px; }
+    .modal-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-l); font-weight: 600; margin-bottom: 8px; }
+    .modal-desc { font-size: 14px; color: var(--text-m); line-height: 1.7; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .info-item { background: var(--cream); border-radius: 8px; padding: 10px 14px; }
+    .info-item .label { font-size: 11px; color: var(--text-l); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+    .info-item .value { font-size: 14px; color: var(--text); font-weight: 500; margin-top: 2px; }
+    .schedule-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
+    .day-block { text-align: center; padding: 8px 4px; border-radius: 8px; background: var(--cream); }
+    .day-block.kapali { background: var(--border-l); opacity: .5; }
+    .day-block .day-name { font-size: 10px; color: var(--text-l); text-transform: uppercase; letter-spacing: .05em; }
+    .day-block .day-time { font-size: 10px; color: var(--navy); font-weight: 500; margin-top: 3px; line-height: 1.3; }
+    .participant-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .participant-pill { background: var(--cream-d); color: var(--stone); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .btn-primary { padding: 10px 20px; background: var(--navy); color: #fff; border: none; border-radius: 8px; font-family:'Outfit',sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
+    .btn-primary:hover { background: var(--navy-l); }
+    .btn-secondary { padding: 10px 20px; background: transparent; color: var(--text-m); border: 1px solid var(--border); border-radius: 8px; font-family:'Outfit',sans-serif; font-size: 14px; cursor: pointer; transition: all .15s; display:flex;align-items:center;gap:6px; }
+    .btn-secondary:hover { border-color: var(--clay); color: var(--clay); }
+
+    /* ── EMPTY / LOADING ── */
+    .loading { text-align: center; padding: 60px 20px; color: var(--text-l); }
+    .loading .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--clay); border-radius: 50%; animation: spin .7s linear infinite; margin: 0 auto 14px; }
+    .empty-state { text-align: center; padding: 60px 20px; }
+    .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { color: var(--text-l); font-size: 15px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.5);
+      text-align: center; padding: 28px 5vw;
+      font-size: 13px;
+    }
+    footer a { color: var(--clay-l); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero { padding: 40px 5vw; }
+      .event-card { grid-template-columns: 56px 1fr; }
+      .event-card-right { display: none; }
+      .modal-body { padding: 16px 20px 24px; }
+      .modal-header { padding: 20px 20px 0; }
+      .info-grid { grid-template-columns: 1fr; }
+      .schedule-grid { grid-template-columns: repeat(4,1fr); }
+    }
+  </style>
+</head>
+<body vocab="https://schema.org/" typeof="WebSite">
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Müze<span>Gezi</span></a>
+    <nav>
+      <button class="nav-btn active" onclick="showSection('muzeler', this)">🏛 Müzeler</button>
+      <button class="nav-btn" onclick="showSection('etkinlikler', this)">📅 Etkinlikler</button>
+      <button class="nav-btn" onclick="showSection('yorumlar', this)">💬 Yorumlar</button>
+    </nav>
+    <div class="header-search">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Müze, şehir veya etkinlik ara…" oninput="onSearch(this.value)"/>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero" id="hero-section">
+  <div class="hero-inner">
+    <h1>Türkiye'nin kültür mirasını<br/><em>birlikte</em> keşfet</h1>
+    <p>Müzeleri ara, grup gezi etkinlikleri oluştur, tarihçilerle buluş. Anlık kapasite takibi ve oylama ile mükemmel gezi deneyimi.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div class="hero-stat"><strong id="stat-muze">—</strong><span>Müze</span></div>
+      <div class="hero-stat"><strong id="stat-etkinlik">—</strong><span>Etkinlik</span></div>
+      <div class="hero-stat"><strong id="stat-yorum">—</strong><span>Yorum</span></div>
+      <div class="hero-stat"><strong id="stat-sehir">—</strong><span>Şehir</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FILTERS ── -->
+<div class="filters-bar visible" id="filters-bar">
+  <div class="filters-inner">
+    <span class="filter-label">Tür:</span>
+    <button class="filter-chip active" onclick="setFilter('tur','tumu',this)">Tümü</button>
+    <button class="filter-chip" onclick="setFilter('tur','arkeoloji',this)">Arkeoloji</button>
+    <button class="filter-chip" onclick="setFilter('tur','sanat',this)">Sanat</button>
+    <button class="filter-chip" onclick="setFilter('tur','tarih',this)">Tarih</button>
+    <button class="filter-chip" onclick="setFilter('tur','saray',this)">Saray</button>
+    <button class="filter-chip" onclick="setFilter('tur','etnografya',this)">Etnografya</button>
+    <button class="filter-chip" onclick="setFilter('tur','karma',this)">Karma</button>
+    <div class="filter-sep"></div>
+    <span class="filter-label">Şehir:</span>
+    <button class="filter-chip active" onclick="setFilter('sehir','tumu',this)" id="fc-tumu">Tümü</button>
+    <!-- JS ile doldurulacak -->
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="content-inner">
+
+    <!-- MÜZELER -->
+    <div class="section active" id="sec-muzeler">
+      <div class="section-header">
+        <div>
+          <span class="section-title">Müzeler</span>
+          <span class="section-count" id="count-muzeler"></span>
+        </div>
+        <button class="dl-btn" onclick="downloadXML('data.ttl')" style="margin-right:4px">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          data.ttl (RDF) indir
+        </button>
+        <button class="dl-btn" onclick="downloadXML('museums.xml')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          museums.xml indir
+        </button>
+      </div>
+      <div class="museum-grid" id="museum-grid">
+        <div class="loading"><div class="spinner"></div>Veriler yükleniyor…</div>
+      </div>
+    </div>
+
+    <!-- ETKİNLİKLER -->
+    <div class="section" id="sec-etkinlikler">
+      <div class="section-header">
+        <div>
+          <span class="section-title">Etkinlikler</span>
+          <span class="section-count" id="count-etkinlikler"></span>
+        </div>
+        <button class="dl-btn" onclick="downloadXML('events.xml')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          events.xml indir
+        </button>
+      </div>
+      <div class="filters-inner" style="margin-bottom:16px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="filter-label">Durum:</span>
+        <button class="filter-chip active" onclick="setEventFilter('tumu',this)">Tümü</button>
+        <button class="filter-chip" onclick="setEventFilter('acik',this)">Açık</button>
+        <button class="filter-chip" onclick="setEventFilter('dolu',this)">Dolu</button>
+        <button class="filter-chip" onclick="setEventFilter('tamamlandi',this)">Tamamlandı</button>
+      </div>
+      <div class="event-list" id="event-list">
+        <div class="loading"><div class="spinner"></div>Veriler yükleniyor…</div>
+      </div>
+    </div>
+
+    <!-- YORUMLAR -->
+    <div class="section" id="sec-yorumlar">
+      <div class="section-header">
+        <div>
+          <span class="section-title">Yorumlar</span>
+          <span class="section-count" id="count-yorumlar"></span>
+        </div>
+        <button class="dl-btn" onclick="downloadXML('reviews.xml')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          reviews.xml indir
+        </button>
+      </div>
+      <div class="reviews-grid" id="reviews-grid">
+        <div class="loading"><div class="spinner"></div>Veriler yükleniyor…</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div id="modal-title-area"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>MüzeGezi &mdash; Semantik Bilgi Yönetimi Dersi Projesi &middot;
+     Veriler: <a href="#" onclick="downloadXML('museums.xml')">museums.xml</a> &middot;
+     <a href="#" onclick="downloadXML('events.xml')">events.xml</a> &middot;
+     <a href="#" onclick="downloadXML('reviews.xml')">reviews.xml</a> &middot;
+     <a href="#" onclick="downloadXML('data.ttl')">data.ttl (RDF)</a>
+  </p>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  VERİ KATMANI
+// ═══════════════════════════════════════════════════════════════
+const NS = 'http://muzegezi.org/schema';
+let allMuseums = [], allEvents = [], allReviews = [];
+let filters = { tur: 'tumu', sehir: 'tumu' };
+let eventFilter = 'tumu';
+let searchQuery = '';
+
+async function fetchXML(filename) {
+  const r = await fetch(filename);
+  if (!r.ok) throw new Error(`${filename} yüklenemedi`);
+  const txt = await r.text();
+  return new DOMParser().parseFromString(txt, 'application/xml');
+}
+
+function g(el, tag) {
+  const found = el.getElementsByTagNameNS(NS, tag);
+  return found.length ? found[0].textContent.trim() : '';
+}
+
+function ga(el, attr) { return el.getAttribute(attr) || ''; }
+
+async function loadAll() {
+  try {
+    const [mDoc, eDoc, rDoc] = await Promise.all([
+      fetchXML('museums.xml'),
+      fetchXML('events.xml'),
+      fetchXML('reviews.xml')
+    ]);
+
+    allMuseums = Array.from(mDoc.getElementsByTagNameNS(NS, 'muze')).map(el => ({
+      id:        ga(el,'id'),
+      aktif:     ga(el,'aktif') !== 'false',
+      onculuk:   ga(el,'onculuk') === 'true',
+      ad:        g(el,'ad'),
+      tur:       g(el,'tur'),
+      sehir:     g(el.getElementsByTagNameNS(NS,'konum')[0] || el, 'sehir'),
+      ilce:      g(el.getElementsByTagNameNS(NS,'konum')[0] || el, 'ilce'),
+      adres:     g(el.getElementsByTagNameNS(NS,'konum')[0] || el, 'adres'),
+      enlem:     g(el.getElementsByTagNameNS(NS,'konum')[0] || el, 'enlem'),
+      boylam:    g(el.getElementsByTagNameNS(NS,'konum')[0] || el, 'boylam'),
+      telefon:   g(el,'telefon'),
+      website:   g(el,'website'),
+      yili:      g(el,'kurulus_yili'),
+      bedeli:    g(el,'giris_bedeli'),
+      para:      el.getElementsByTagNameNS(NS,'giris_bedeli')[0]?.getAttribute('para_birimi') || 'TRY',
+      ucretsizGun: el.getElementsByTagNameNS(NS,'giris_bedeli')[0]?.getAttribute('ucretsiz_gun') || '',
+      kapasite:  g(el,'kapasite'),
+      aciklama:  g(el,'aciklama'),
+      sergi:     g(el,'sergi_sayisi'),
+      gunler:    parseCalisma(el),
+    }));
+
+    allEvents = Array.from(eDoc.getElementsByTagNameNS(NS, 'etkinlik')).map(el => {
+      const katEl = el.getElementsByTagNameNS(NS,'katilimcilar')[0];
+      const katList = katEl ? Array.from(katEl.getElementsByTagNameNS(NS,'katilimci')).map(k => g(k,'kullanici_adi')) : [];
+      return {
+        id:         ga(el,'id'),
+        ucretsiz:   ga(el,'ucretsiz') !== 'false',
+        baslik:     g(el,'baslik'),
+        muzeRef:    g(el,'muze_ref'),
+        tarih:      g(el,'tarih'),
+        baslangic:  g(el,'baslangic_saati'),
+        bitis:      g(el,'bitis_saati'),
+        maxKap:     parseInt(g(el,'max_kapasite')) || 0,
+        mevcutKap:  parseInt(katEl?.getAttribute('mevcut_sayi') || '0'),
+        katilimcilar: katList,
+        organizator:g(el,'organizator'),
+        aciklama:   g(el,'aciklama'),
+        durum:      g(el,'durum'),
+        oylama:     g(el,'oylama_sayisi'),
+      };
+    });
+
+    allReviews = Array.from(rDoc.getElementsByTagNameNS(NS, 'yorum')).map(el => ({
+      id:        ga(el,'id'),
+      onaylandi: ga(el,'onaylandi') === 'true',
+      muzeRef:   g(el,'muze_ref'),
+      etkRef:    g(el,'etkinlik_ref'),
+      yazar:     g(el,'yazar'),
+      baslik:    g(el,'baslik'),
+      icerik:    g(el,'icerik'),
+      puan:      parseInt(g(el,'puan')) || 0,
+      ziyaret:   g(el,'ziyaret_tarihi'),
+      yayinlanma:g(el,'yayinlanma_tarihi'),
+      yararli:   parseInt(g(el,'yararli_oy')) || 0,
+    }));
+
+    // Stats
+    const sehirler = [...new Set(allMuseums.map(m=>m.sehir))];
+    document.getElementById('stat-muze').textContent    = allMuseums.length;
+    document.getElementById('stat-etkinlik').textContent= allEvents.length;
+    document.getElementById('stat-yorum').textContent   = allReviews.length;
+    document.getElementById('stat-sehir').textContent   = sehirler.length;
+
+    // Şehir filtreleri
+    buildCityFilters(sehirler);
+
+    render();
+  } catch(err) {
+    console.error(err);
+    document.getElementById('museum-grid').innerHTML =
+      `<div class="empty-state"><div class="icon">⚠️</div><p>XML dosyaları yüklenemedi.<br/><small>${err.message}</small></p></div>`;
+  }
+}
+
+function parseCalisma(el) {
+  const days = ['pazartesi','sali','carsamba','persembe','cuma','cumartesi','pazar'];
+  const labels = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  const cgEl = el.getElementsByTagNameNS(NS,'calisma_gunleri')[0];
+  if (!cgEl) return [];
+  return days.map((d,i) => {
+    const de = cgEl.getElementsByTagNameNS(NS,d)[0];
+    if (!de) return { label: labels[i], kapali: true, acilis:'', kapanis:'' };
+    return {
+      label:   labels[i],
+      kapali:  de.getAttribute('kapali') === 'true',
+      acilis:  (de.getAttribute('acilis')||'').substring(0,5),
+      kapanis: (de.getAttribute('kapanis')||'').substring(0,5),
+    };
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  YARDIMCI FONKSİYONLAR
+// ═══════════════════════════════════════════════════════════════
+const turColors = {
+  arkeoloji:'tur-arkeoloji', sanat:'tur-sanat', tarih:'tur-tarih',
+  saray:'tur-saray', karma:'tur-karma', etnografya:'tur-etnografya', bilim:'tur-bilim'
+};
+const turEmoji = {
+  arkeoloji:'🏺', sanat:'🎨', tarih:'📜', saray:'🏰',
+  karma:'🔮', etnografya:'🪬', bilim:'🔬'
+};
+const turLabel = {
+  arkeoloji:'Arkeoloji', sanat:'Sanat', tarih:'Tarih', saray:'Saray',
+  karma:'Karma', etnografya:'Etnografya', bilim:'Bilim'
+};
+const thumbColors = ['#2C4A70','#6B3050','#3A5C2C','#5C3A28','#2C5C5C','#5C4A1C','#4A2C5C'];
+
+function thumbColor(id) { return thumbColors[parseInt(id.replace(/\D/g,''),10) % thumbColors.length]; }
+function muzeAdi(id) { return allMuseums.find(m=>m.id===id)?.ad || id; }
+
+function formatTarih(str) {
+  if (!str) return '';
+  const [y,m,d] = str.split('-');
+  const months = ['','Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  return { day: d, month: months[parseInt(m)] || m, full: `${d} ${months[parseInt(m)]} ${y}` };
+}
+
+function stars(n) {
+  return Array.from({length:5}, (_,i) =>
+    `<span class="star ${i<n?'':'empty'}">★</span>`
+  ).join('');
+}
+
+function durumBadge(d) {
+  const map = { acik:'badge-acik', dolu:'badge-dolu', tamamlandi:'badge-tamam', iptal:'badge-iptal' };
+  const lbl = { acik:'Açık', dolu:'Dolu', tamamlandi:'Tamamlandı', iptal:'İptal' };
+  return `<span class="badge ${map[d]||''}">${lbl[d]||d}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  FİLTRE & ARAMA
+// ═══════════════════════════════════════════════════════════════
+function buildCityFilters(sehirler) {
+  const bar = document.querySelector('#filters-bar .filters-inner');
+  sehirler.sort().forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-chip';
+    btn.textContent = s;
+    btn.onclick = () => setFilter('sehir', s, btn);
+    bar.appendChild(btn);
+  });
+}
+
+function setFilter(key, val, btn) {
+  filters[key] = val;
+  // Update chip states for this group
+  const allChips = btn.parentElement.querySelectorAll('.filter-chip');
+  // Find chips in the same conceptual group by checking sibling context
+  // Simple: reset all active in the enclosing label group
+  btn.parentElement.querySelectorAll('.filter-chip').forEach(c => {
+    const prevSep = getPrevSep(c, btn.parentElement);
+    const btnSep  = getPrevSep(btn, btn.parentElement);
+    if (prevSep === btnSep) c.classList.remove('active');
+  });
+  btn.classList.add('active');
+  renderMuseums();
+}
+
+function getPrevSep(el, parent) {
+  const children = Array.from(parent.children);
+  const idx = children.indexOf(el);
+  for (let i = idx; i >= 0; i--) {
+    if (children[i].classList.contains('filter-sep') ||
+        children[i].classList.contains('filter-label')) return i;
+  }
+  return -1;
+}
+
+function setEventFilter(val, btn) {
+  eventFilter = val;
+  btn.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderEvents();
+}
+
+function onSearch(val) {
+  searchQuery = val.toLowerCase();
+  render();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER FONKSİYONLARI
+// ═══════════════════════════════════════════════════════════════
+function render() { renderMuseums(); renderEvents(); renderReviews(); }
+
+function renderMuseums() {
+  const grid = document.getElementById('museum-grid');
+  let list = allMuseums;
+
+  if (filters.tur !== 'tumu') list = list.filter(m => m.tur === filters.tur);
+  if (filters.sehir !== 'tumu') list = list.filter(m => m.sehir === filters.sehir);
+  if (searchQuery) list = list.filter(m =>
+    m.ad.toLowerCase().includes(searchQuery) ||
+    m.sehir.toLowerCase().includes(searchQuery) ||
+    m.tur.toLowerCase().includes(searchQuery) ||
+    m.aciklama.toLowerCase().includes(searchQuery)
+  );
+
+  document.getElementById('count-muzeler').textContent = `${list.length} müze`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Sonuç bulunamadı.</p></div>`;
+    return;
+  }
+
+  const eventCounts = {};
+  allEvents.forEach(e => { eventCounts[e.muzeRef] = (eventCounts[e.muzeRef]||0)+1; });
+  const reviewAvg = {};
+  allReviews.forEach(r => {
+    if (!reviewAvg[r.muzeRef]) reviewAvg[r.muzeRef] = {sum:0,n:0};
+    reviewAvg[r.muzeRef].sum += r.puan; reviewAvg[r.muzeRef].n++;
+  });
+
+  grid.innerHTML = list.map(m => {
+    const avg = reviewAvg[m.id] ? (reviewAvg[m.id].sum/reviewAvg[m.id].n).toFixed(1) : '—';
+    const ec  = eventCounts[m.id] || 0;
+    const cl  = turColors[m.tur] || '';
+    return `
+    <div class="museum-card" typeof="schema:Museum" resource="http://muzegezi.org/resource/('${m.id}')">
+      <div class="museum-card-thumb" style="background:${thumbColor(m.id)}">
+        ${m.ad.substring(0,2)}
+        ${m.onculuk ? '<span class="badge-featured">Öne Çıkan</span>' : ''}
+      </div>
+      <div class="museum-card-body">
+        <span class="museum-card-type badge ${cl}">${turEmoji[m.tur]||''} ${turLabel[m.tur]||m.tur}</span>
+        <div class="museum-card-name" property="schema:name">${m.ad}</div>
+        <div class="museum-card-city" property="schema:addressLocality">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${m.sehir}${m.ilce ? ', '+m.ilce : ''}
+        </div>
+        <div class="museum-card-meta">
+          <span>⭐ ${avg}</span>
+          <span>📅 ${ec} etkinlik</span>
+          <span>🏛 ${m.sergi} sergi</span>
+          <span>💰 ${m.bedeli} ₺</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderEvents() {
+  const list_el = document.getElementById('event-list');
+  let list = allEvents;
+
+  if (eventFilter !== 'tumu') list = list.filter(e => e.durum === eventFilter);
+  if (searchQuery) list = list.filter(e =>
+    e.baslik.toLowerCase().includes(searchQuery) ||
+    muzeAdi(e.muzeRef).toLowerCase().includes(searchQuery) ||
+    e.organizator.toLowerCase().includes(searchQuery)
+  );
+
+  document.getElementById('count-etkinlikler').textContent = `${list.length} etkinlik`;
+
+  if (!list.length) {
+    list_el.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Sonuç bulunamadı.</p></div>`;
+    return;
+  }
+
+  list_el.innerHTML = list.map(e => {
+    const t = formatTarih(e.tarih);
+    const pct = e.maxKap ? Math.round(e.mevcutKap/e.maxKap*100) : 0;
+    const barColor = pct>=100?'#A83030': pct>=75?'#C4714A':'#3A6E50';
+    return `
+    <div class="event-card" onclick="openEvent('${e.id}')">
+      <div class="event-date-box">
+        <div class="day">${t.day}</div>
+        <div class="month">${t.month}</div>
+      </div>
+      <div>
+        <div class="event-card-title">${e.baslik}</div>
+        <div class="event-card-museum">${muzeAdi(e.muzeRef)}</div>
+        <div class="event-card-info">
+          <span>🕐 ${e.baslangic.substring(0,5)}–${e.bitis.substring(0,5)}</span>
+          <span>👤 ${e.organizator}</span>
+          ${e.ucretsiz ? '<span style="color:#3A6E50">✓ Ücretsiz</span>' : ''}
+        </div>
+        <div class="capacity-bar-wrap">
+          <div class="capacity-bar-label">
+            <span>Kapasite</span>
+            <span>${e.mevcutKap}/${e.maxKap} kişi</span>
+          </div>
+          <div class="capacity-bar">
+            <div class="capacity-bar-fill" style="width:${Math.min(pct,100)}%;background:${barColor}"></div>
+          </div>
+        </div>
+      </div>
+      <div class="event-card-right">
+        ${durumBadge(e.durum)}
+        <div class="event-votes">👍 ${e.oylama}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderReviews() {
+  const grid = document.getElementById('reviews-grid');
+  let list = allReviews;
+
+  if (searchQuery) list = list.filter(r =>
+    r.yazar.toLowerCase().includes(searchQuery) ||
+    r.baslik.toLowerCase().includes(searchQuery) ||
+    r.icerik.toLowerCase().includes(searchQuery) ||
+    muzeAdi(r.muzeRef).toLowerCase().includes(searchQuery)
+  );
+
+  document.getElementById('count-yorumlar').textContent = `${list.length} yorum`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>Sonuç bulunamadı.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(r => {
+    const initials = r.yazar.substring(0,2).toUpperCase();
+    const mAd = muzeAdi(r.muzeRef);
+    return `
+    <div class="review-card">
+      <div class="review-card-header">
+        <div class="review-avatar">${initials}</div>
+        <div>
+          <div class="review-author">${r.yazar}</div>
+          <div class="review-museum">${mAd}</div>
+        </div>
+      </div>
+      <div class="stars">${stars(r.puan)}</div>
+      <div class="review-title">${r.baslik}</div>
+      <div class="review-text">${r.icerik}</div>
+      <div class="review-footer">
+        <span>${r.ziyaret}</span>
+        <button class="helpful-btn" onclick="event.stopPropagation()">👍 ${r.yararli} faydalı</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MODAL — MÜZE DETAYI
+// ═══════════════════════════════════════════════════════════════
+function openMuseum(id) {
+  const m = allMuseums.find(x=>x.id===id);
+  if (!m) return;
+  const reviews = allReviews.filter(r=>r.muzeRef===id);
+  const events  = allEvents.filter(e=>e.muzeRef===id && e.durum==='acik');
+  const avgPuan = reviews.length ? (reviews.reduce((s,r)=>s+r.puan,0)/reviews.length).toFixed(1) : '—';
+
+  document.getElementById('modal-title-area').innerHTML = `
+    <span class="badge ${turColors[m.tur]||''}" style="margin-bottom:8px;display:inline-block">
+      ${turEmoji[m.tur]||''} ${turLabel[m.tur]||m.tur}
+    </span>
+    <h2 style="font-family:'Cormorant Garant',serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1.2">${m.ad}</h2>
+  `;
+
+  const scheduleHTML = m.gunler.map(d=>`
+    <div class="day-block ${d.kapali?'kapali':''}">
+      <div class="day-name">${d.label}</div>
+      <div class="day-time">${d.kapali?'Kapalı':d.acilis+'<br>'+d.kapanis}</div>
+    </div>`).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-thumb" style="background:${thumbColor(m.id)}">${m.ad.substring(0,2)}</div>
+    <div class="modal-section">
+      <div class="modal-desc">${m.aciklama}</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Bilgiler</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="label">Şehir</div><div class="value">${m.sehir}, ${m.ilce}</div></div>
+        <div class="info-item"><div class="label">Kuruluş</div><div class="value">${m.yili}</div></div>
+        <div class="info-item"><div class="label">Giriş Ücreti</div><div class="value">${m.bedeli} ₺${m.ucretsizGun?` (${m.ucretsizGun} ücretsiz)`:''}</div></div>
+        <div class="info-item"><div class="label">Sergi Sayısı</div><div class="value">${m.sergi} sergi</div></div>
+        <div class="info-item"><div class="label">Telefon</div><div class="value">${m.telefon}</div></div>
+        <div class="info-item"><div class="label">Ortalama Puan</div><div class="value">⭐ ${avgPuan} (${reviews.length} yorum)</div></div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Çalışma Saatleri</div>
+      <div class="schedule-grid">${scheduleHTML}</div>
+    </div>
+    ${events.length ? `
+    <div class="modal-section">
+      <div class="modal-section-title">Açık Etkinlikler (${events.length})</div>
+      ${events.map(e=>`
+        <div style="padding:10px 14px;background:var(--cream);border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="closeModal();setTimeout(()=>openEvent('${e.id}'),200)">
+          <div style="font-weight:500;font-size:14px;color:var(--navy)">${e.baslik}</div>
+          <div style="font-size:12px;color:var(--text-m);margin-top:3px">${e.tarih} · ${e.baslangic.substring(0,5)}–${e.bitis.substring(0,5)} · ${e.mevcutKap}/${e.maxKap} kişi</div>
+        </div>`).join('')}
+    </div>` : ''}
+    <div class="modal-actions">
+      <a class="btn-secondary" href="${m.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Resmi Site
+      </a>
+      <a class="btn-secondary" href="https://maps.google.com/?q=${m.enlem},${m.boylam}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Haritada Gör
+      </a>
+    </div>
+  `;
+  openModalEl();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MODAL — ETKİNLİK DETAYI
+// ═══════════════════════════════════════════════════════════════
+function openEvent(id) {
+  const e = allEvents.find(x=>x.id===id);
+  if (!e) return;
+  const muze = allMuseums.find(m=>m.id===e.muzeRef);
+  const pct  = e.maxKap ? Math.round(e.mevcutKap/e.maxKap*100) : 0;
+  const barColor = pct>=100?'#A83030': pct>=75?'#C4714A':'#3A6E50';
+
+  document.getElementById('modal-title-area').innerHTML = `
+    ${durumBadge(e.durum)}
+    <h2 style="font-family:'Cormorant Garant',serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;margin-top:8px">${e.baslik}</h2>
+    <div style="font-size:14px;color:var(--clay);font-weight:500;margin-top:4px">${muze?.ad || e.muzeRef}</div>
+  `;
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-desc">${e.aciklama}</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Etkinlik Detayları</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="label">Tarih</div><div class="value">${e.tarih}</div></div>
+        <div class="info-item"><div class="label">Saat</div><div class="value">${e.baslangic.substring(0,5)} – ${e.bitis.substring(0,5)}</div></div>
+        <div class="info-item"><div class="label">Organizatör</div><div class="value">${e.organizator}</div></div>
+        <div class="info-item"><div class="label">Ücret</div><div class="value" style="color:var(--green)">${e.ucretsiz?'✓ Ücretsiz':'Ücretli'}</div></div>
+        <div class="info-item"><div class="label">Oylama</div><div class="value">👍 ${e.oylama} oy</div></div>
+        <div class="info-item"><div class="label">Konum</div><div class="value">${muze?.sehir||'—'}</div></div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Kapasite Durumu</div>
+      <div style="background:var(--cream);border-radius:10px;padding:14px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-m);margin-bottom:8px">
+          <span>${e.mevcutKap} katılımcı</span>
+          <span>Maks. ${e.maxKap} kişi</span>
+        </div>
+        <div class="capacity-bar" style="height:8px">
+          <div class="capacity-bar-fill" style="width:${Math.min(pct,100)}%;background:${barColor}"></div>
+        </div>
+        <div style="font-size:12px;color:var(--text-l);margin-top:6px">%${pct} dolu — ${Math.max(0,e.maxKap-e.mevcutKap)} boş yer</div>
+      </div>
+    </div>
+    ${e.katilimcilar.length ? `
+    <div class="modal-section">
+      <div class="modal-section-title">Katılımcılar (${e.katilimcilar.length})</div>
+      <div class="participant-list">
+        ${e.katilimcilar.map(k=>`<span class="participant-pill">@${k}</span>`).join('')}
+      </div>
+    </div>` : ''}
+    ${muze ? `
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeModal();setTimeout(()=>openMuseum('${muze.id}'),200)">Müzeyi Görüntüle</button>
+    </div>` : ''}
+  `;
+  openModalEl();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVİGASYON & MODAL YARDIMCILARI
+// ═══════════════════════════════════════════════════════════════
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`sec-${name}`).classList.add('active');
+  btn.classList.add('active');
+
+  const filtersBar = document.getElementById('filters-bar');
+  filtersBar.classList.toggle('visible', name === 'muzeler');
+}
+
+function openModalEl() {
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ═══════════════════════════════════════════════════════════════
+//  XML İNDİRME
+// ═══════════════════════════════════════════════════════════════
+function downloadXML(filename) {
+  const a = document.createElement('a');
+  a.href = filename;
+  a.download = filename;
+  a.click();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  BAŞLAT
+// ═══════════════════════════════════════════════════════════════
+loadAll();
+</script>
+</body>
+</html>

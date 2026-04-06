@@ -1,0 +1,554 @@
+# =================================================================
+#  MüzeGezi — Semantik Veri Katmanı
+#  Format   : Turtle (TTL)
+#  Karakter : UTF-8
+#  Tarih    : 2025-04-01
+# =================================================================
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:     <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix geo:    <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix mg:     <http://muzegezi.org/ontology#> .
+@prefix mgr:    <http://muzegezi.org/resource/> .
+
+
+# =================================================================
+#  BÖLÜM 1: ONTOLOJİ — SINIF TANIMLARI
+# =================================================================
+
+mg:Muze
+    a                   owl:Class ;
+    rdfs:label          "Müze"@tr , "Museum"@en ;
+    rdfs:comment        "Kültürel ve tarihi eserleri barındıran ziyarete açık kurum."@tr ;
+    rdfs:subClassOf     schema:Museum ;
+    dc:description      "Türkiye'deki müzeleri temsil eden üst sınıf."@tr .
+
+mg:GrupGezi
+    a                   owl:Class ;
+    rdfs:label          "Grup Gezi Etkinliği"@tr , "Group Tour Event"@en ;
+    rdfs:comment        "Belirli bir müzede gerçekleşecek organize grup ziyareti."@tr ;
+    rdfs:subClassOf     schema:Event .
+
+mg:Yorum
+    a                   owl:Class ;
+    rdfs:label          "Ziyaretçi Yorumu"@tr , "Visitor Review"@en ;
+    rdfs:comment        "Müze ya da etkinlik hakkında kullanıcı tarafından yazılmış değerlendirme."@tr ;
+    rdfs:subClassOf     schema:Review .
+
+mg:Kullanici
+    a                   owl:Class ;
+    rdfs:label          "Kullanıcı"@tr , "User"@en ;
+    rdfs:subClassOf     schema:Person .
+
+
+# =================================================================
+#  BÖLÜM 2: ONTOLOJİ — ÖZELLİK TANIMLARI
+# =================================================================
+
+mg:muzeTuru
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Müze Türü"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          xsd:string ;
+    rdfs:comment        "Müzenin tematik sınıflandırması (arkeoloji, sanat, tarih vb.)."@tr .
+
+mg:kurulisYili
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Kuruluş Yılı"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          xsd:gYear .
+
+mg:girisBedeli
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Giriş Bedeli (TRY)"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          xsd:decimal .
+
+mg:ucretsizGun
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Ücretsiz Gün"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          xsd:string .
+
+mg:sergiSayisi
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Sergi Sayısı"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          xsd:nonNegativeInteger .
+
+mg:etkinligeSahip
+    a                   owl:ObjectProperty ;
+    rdfs:label          "Etkinliğe Sahip"@tr ;
+    rdfs:domain         mg:Muze ;
+    rdfs:range          mg:GrupGezi ;
+    owl:inverseOf       mg:etkinlikMuzesi .
+
+mg:etkinlikMuzesi
+    a                   owl:ObjectProperty ;
+    rdfs:label          "Etkinliğin Müzesi"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          mg:Muze .
+
+mg:maxKapasite
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Maksimum Kapasite"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          xsd:positiveInteger .
+
+mg:mevcutKatilimci
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Mevcut Katılımcı Sayısı"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          xsd:nonNegativeInteger .
+
+mg:etkinlikDurumu
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Etkinlik Durumu"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          xsd:string .
+
+mg:organizator
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Organizatör"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          xsd:string .
+
+mg:oylamaSayisi
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Oylama Sayısı"@tr ;
+    rdfs:domain         mg:GrupGezi ;
+    rdfs:range          xsd:nonNegativeInteger .
+
+mg:yorumMuzesi
+    a                   owl:ObjectProperty ;
+    rdfs:label          "Yorumun Müzesi"@tr ;
+    rdfs:domain         mg:Yorum ;
+    rdfs:range          mg:Muze .
+
+mg:yorumEtkinligi
+    a                   owl:ObjectProperty ;
+    rdfs:label          "Yorumun Etkinliği"@tr ;
+    rdfs:domain         mg:Yorum ;
+    rdfs:range          mg:GrupGezi .
+
+mg:ziyaretPuani
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Ziyaret Puanı (1-5)"@tr ;
+    rdfs:domain         mg:Yorum ;
+    rdfs:range          xsd:integer .
+
+mg:yararliOy
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Yararlı Oy Sayısı"@tr ;
+    rdfs:domain         mg:Yorum ;
+    rdfs:range          xsd:nonNegativeInteger .
+
+mg:ziyaretTarihi
+    a                   owl:DatatypeProperty ;
+    rdfs:label          "Ziyaret Tarihi"@tr ;
+    rdfs:domain         mg:Yorum ;
+    rdfs:range          xsd:date .
+
+
+# =================================================================
+#  BÖLÜM 3: MÜZE KAYNAKLARI
+# =================================================================
+
+mgr:MUZ001
+    a                       mg:Muze ;
+    dc:identifier           "MUZ001" ;
+    dc:title                "Anadolu Medeniyetleri Müzesi"@tr ;
+    dc:description          "Dünya'nın en iyi arkeoloji müzelerinden biri; Paleolitik Çağ'dan Osmanlı dönemine kadar Anadolu tarihini kapsar."@tr ;
+    mg:muzeTuru             "arkeoloji" ;
+    schema:addressLocality  "Ankara"@tr ;
+    schema:addressRegion    "Altındağ" ;
+    schema:address          "Gözcü Sokak No:2, Ulus, 06240 Altındağ/Ankara"@tr ;
+    schema:telephone        "+90 312 324 31 60" ;
+    schema:url              <https://www.anadolumedeniyetlerimuzesi.gov.tr> ;
+    mg:kurulisYili          "1921"^^xsd:gYear ;
+    mg:girisBedeli          "250"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "11"^^xsd:nonNegativeInteger ;
+    geo:lat                 "39.9415"^^xsd:decimal ;
+    geo:long                "32.8617"^^xsd:decimal ;
+    owl:sameAs              <https://www.wikidata.org/wiki/Q665555> .
+
+mgr:MUZ002
+    a                       mg:Muze ;
+    dc:identifier           "MUZ002" ;
+    dc:title                "Ankara Etnografya Müzesi"@tr ;
+    dc:description          "Cumhuriyet döneminin ilk müzelerinden; Türk ve İslam el sanatları, silahlar ve tekstil koleksiyonu."@tr ;
+    mg:muzeTuru             "etnografya" ;
+    schema:addressLocality  "Ankara"@tr ;
+    schema:address          "Talat Paşa Bulvarı, Opera Meydanı, 06050 Altındağ/Ankara"@tr ;
+    schema:telephone        "+90 312 311 30 07" ;
+    mg:kurulisYili          "1930"^^xsd:gYear ;
+    mg:girisBedeli          "100"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "8"^^xsd:nonNegativeInteger ;
+    geo:lat                 "39.9358"^^xsd:decimal ;
+    geo:long                "32.8545"^^xsd:decimal .
+
+mgr:MUZ003
+    a                       mg:Muze ;
+    dc:identifier           "MUZ003" ;
+    dc:title                "Ankara Resim ve Heykel Müzesi"@tr ;
+    dc:description          "Cumhuriyet dönemi Türk resim ve heykel sanatının en kapsamlı koleksiyonlarından biri."@tr ;
+    mg:muzeTuru             "sanat" ;
+    schema:addressLocality  "Ankara"@tr ;
+    schema:telephone        "+90 312 310 20 94" ;
+    mg:kurulisYili          "1980"^^xsd:gYear ;
+    mg:girisBedeli          "80"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "6"^^xsd:nonNegativeInteger .
+
+mgr:MUZ004
+    a                       mg:Muze ;
+    dc:identifier           "MUZ004" ;
+    dc:title                "Topkapı Sarayı Müzesi"@tr ;
+    dc:description          "Osmanlı İmparatorluğu'nun 400 yıllık yönetim merkezi; 700.000'i aşkın eserle dünyanın en büyük saray müzelerinden biri."@tr ;
+    mg:muzeTuru             "saray" ;
+    schema:addressLocality  "İstanbul"@tr ;
+    schema:addressRegion    "Fatih" ;
+    schema:address          "Cankurtaran Mah., 34122 Fatih/İstanbul"@tr ;
+    schema:telephone        "+90 212 512 04 80" ;
+    schema:url              <https://www.millisaraylar.gov.tr/saraylar/topkapi> ;
+    mg:kurulisYili          "1924"^^xsd:gYear ;
+    mg:girisBedeli          "750"^^xsd:decimal ;
+    mg:sergiSayisi          "14"^^xsd:nonNegativeInteger ;
+    geo:lat                 "41.0115"^^xsd:decimal ;
+    geo:long                "28.9839"^^xsd:decimal ;
+    owl:sameAs              <https://www.wikidata.org/wiki/Q483758> .
+
+mgr:MUZ005
+    a                       mg:Muze ;
+    dc:identifier           "MUZ005" ;
+    dc:title                "İstanbul Arkeoloji Müzeleri"@tr ;
+    dc:description          "Osman Hamdi Bey tarafından kurulan; İskender Lahdi ve Ağlayan Kadınlar Lahdi başta olmak üzere 1 milyondan fazla eserle Orta Doğu'nun en büyük arkeoloji müzesi."@tr ;
+    mg:muzeTuru             "arkeoloji" ;
+    schema:addressLocality  "İstanbul"@tr ;
+    schema:addressRegion    "Fatih" ;
+    schema:telephone        "+90 212 520 77 40" ;
+    schema:url              <https://www.istanbularkeoloji.gov.tr> ;
+    mg:kurulisYili          "1891"^^xsd:gYear ;
+    mg:girisBedeli          "350"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "10"^^xsd:nonNegativeInteger ;
+    geo:lat                 "41.0107"^^xsd:decimal ;
+    geo:long                "28.9812"^^xsd:decimal ;
+    owl:sameAs              <https://www.wikidata.org/wiki/Q908060> .
+
+mgr:MUZ006
+    a                       mg:Muze ;
+    dc:identifier           "MUZ006" ;
+    dc:title                "Türk ve İslam Eserleri Müzesi"@tr ;
+    dc:description          "8. yüzyıldan 20. yüzyıla uzanan İslam sanatı eserleri; halılar, el yazmaları ve çini koleksiyonu."@tr ;
+    mg:muzeTuru             "karma" ;
+    schema:addressLocality  "İstanbul"@tr ;
+    schema:telephone        "+90 212 518 18 05" ;
+    schema:url              <https://www.tiem.gov.tr> ;
+    mg:kurulisYili          "1914"^^xsd:gYear ;
+    mg:girisBedeli          "200"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "7"^^xsd:nonNegativeInteger .
+
+mgr:MUZ007
+    a                       mg:Muze ;
+    dc:identifier           "MUZ007" ;
+    dc:title                "Pera Müzesi"@tr ;
+    dc:description          "Suna ve İnan Kıraç Vakfı'nın özel müzesi; Kaplumbağa Terbiyecisi dahil Osmanlı dönemi tablolarından çağdaş sergilere geniş koleksiyon."@tr ;
+    mg:muzeTuru             "sanat" ;
+    schema:addressLocality  "İstanbul"@tr ;
+    schema:addressRegion    "Beyoğlu" ;
+    schema:telephone        "+90 212 334 99 00" ;
+    schema:url              <https://www.peramuzesi.org.tr> ;
+    mg:kurulisYili          "2005"^^xsd:gYear ;
+    mg:girisBedeli          "220"^^xsd:decimal ;
+    mg:sergiSayisi          "5"^^xsd:nonNegativeInteger ;
+    geo:lat                 "41.0327"^^xsd:decimal ;
+    geo:long                "28.9771"^^xsd:decimal .
+
+mgr:MUZ008
+    a                       mg:Muze ;
+    dc:identifier           "MUZ008" ;
+    dc:title                "Mevlana Müzesi"@tr ;
+    dc:description          "Mevlana Celaleddin-i Rumi'nin türbesinin bulunduğu yapı; Selçuklu el yazmaları, müzik aletleri ve dini eserler."@tr ;
+    mg:muzeTuru             "tarih" ;
+    schema:addressLocality  "Konya"@tr ;
+    schema:telephone        "+90 332 351 12 15" ;
+    schema:url              <https://www.mevlana.gov.tr> ;
+    mg:kurulisYili          "1926"^^xsd:gYear ;
+    mg:girisBedeli          "150"^^xsd:decimal ;
+    mg:sergiSayisi          "9"^^xsd:nonNegativeInteger ;
+    geo:lat                 "37.8713"^^xsd:decimal ;
+    geo:long                "32.5050"^^xsd:decimal ;
+    owl:sameAs              <https://www.wikidata.org/wiki/Q1265894> .
+
+mgr:MUZ009
+    a                       mg:Muze ;
+    dc:identifier           "MUZ009" ;
+    dc:title                "Troya Müzesi"@tr ;
+    dc:description          "2018'de açılan modern müze; UNESCO Dünya Mirası Troya Antik Kenti kazı bulgularını ve interaktif sergileri barındırır."@tr ;
+    mg:muzeTuru             "arkeoloji" ;
+    schema:addressLocality  "Çanakkale"@tr ;
+    schema:telephone        "+90 286 283 06 36" ;
+    schema:url              <https://www.troyamuzesi.gov.tr> ;
+    mg:kurulisYili          "2018"^^xsd:gYear ;
+    mg:girisBedeli          "300"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "7"^^xsd:nonNegativeInteger ;
+    geo:lat                 "39.9572"^^xsd:decimal ;
+    geo:long                "26.2388"^^xsd:decimal .
+
+mgr:MUZ010
+    a                       mg:Muze ;
+    dc:identifier           "MUZ010" ;
+    dc:title                "Hatay Arkeoloji Müzesi"@tr ;
+    dc:description          "Dünyanın en büyük mozaik koleksiyonuna ev sahipliği yapan müze; Roma, Bizans ve Antik dönem eserleri."@tr ;
+    mg:muzeTuru             "arkeoloji" ;
+    schema:addressLocality  "Hatay"@tr ;
+    schema:addressRegion    "Antakya" ;
+    schema:telephone        "+90 326 214 61 68" ;
+    mg:kurulisYili          "1948"^^xsd:gYear ;
+    mg:girisBedeli          "150"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "8"^^xsd:nonNegativeInteger .
+
+mgr:MUZ011
+    a                       mg:Muze ;
+    dc:identifier           "MUZ011" ;
+    dc:title                "Efes Müzesi"@tr ;
+    dc:description          "Efes Antik Kenti kazılarından elde edilen başyapıtlar; Artemis tapınağına ait mermer heykeller ve Roma dönemi fildişi frizi."@tr ;
+    mg:muzeTuru             "arkeoloji" ;
+    schema:addressLocality  "İzmir"@tr ;
+    schema:addressRegion    "Selçuk" ;
+    schema:telephone        "+90 232 892 60 10" ;
+    mg:kurulisYili          "1929"^^xsd:gYear ;
+    mg:girisBedeli          "200"^^xsd:decimal ;
+    mg:ucretsizGun          "Pazar" ;
+    mg:sergiSayisi          "9"^^xsd:nonNegativeInteger ;
+    geo:lat                 "37.9502"^^xsd:decimal ;
+    geo:long                "27.3685"^^xsd:decimal .
+
+mgr:MUZ012
+    a                       mg:Muze ;
+    dc:identifier           "MUZ012" ;
+    dc:title                "Kapadokya Açık Hava Müzesi (Göreme)"@tr ;
+    dc:description          "UNESCO Dünya Mirası; peribacaları içine oyulmuş kaya kiliseleri ve 10-12. yüzyıl Bizans dönemi fresklerini barındırır."@tr ;
+    mg:muzeTuru             "tarih" ;
+    schema:addressLocality  "Nevşehir"@tr ;
+    schema:addressRegion    "Göreme" ;
+    schema:telephone        "+90 384 271 21 67" ;
+    mg:kurulisYili          "1958"^^xsd:gYear ;
+    mg:girisBedeli          "400"^^xsd:decimal ;
+    mg:sergiSayisi          "12"^^xsd:nonNegativeInteger ;
+    geo:lat                 "38.6431"^^xsd:decimal ;
+    geo:long                "34.8295"^^xsd:decimal ;
+    owl:sameAs              <https://www.wikidata.org/wiki/Q747990> .
+
+
+# =================================================================
+#  BÖLÜM 4: ETKİNLİK KAYNAKLARI
+# =================================================================
+
+mgr:ETK001
+    a                       mg:GrupGezi ;
+    dc:identifier           "ETK001" ;
+    dc:title                "Hitit Uygarlığı Sabah Gezisi"@tr ;
+    mg:etkinlikMuzesi       mgr:MUZ001 ;
+    schema:startDate        "2025-04-12T09:30:00"^^xsd:dateTime ;
+    schema:endDate          "2025-04-12T12:00:00"^^xsd:dateTime ;
+    mg:maxKapasite          "8"^^xsd:positiveInteger ;
+    mg:mevcutKatilimci      "5"^^xsd:nonNegativeInteger ;
+    mg:organizator          "Tarih Tutkunları Ankara" ;
+    mg:etkinlikDurumu       "acik" ;
+    mg:oylamaSayisi         "23"^^xsd:nonNegativeInteger ;
+    schema:isAccessibleForFree "true"^^xsd:boolean .
+
+mgr:ETK002
+    a                       mg:GrupGezi ;
+    dc:identifier           "ETK002" ;
+    dc:title                "Osmanlı Hazineleri — Topkapı Gece Turu"@tr ;
+    mg:etkinlikMuzesi       mgr:MUZ004 ;
+    schema:startDate        "2025-04-19T16:00:00"^^xsd:dateTime ;
+    schema:endDate          "2025-04-19T18:30:00"^^xsd:dateTime ;
+    mg:maxKapasite          "6"^^xsd:positiveInteger ;
+    mg:mevcutKatilimci      "6"^^xsd:nonNegativeInteger ;
+    mg:organizator          "İstanbul Kültür Gezileri" ;
+    mg:etkinlikDurumu       "dolu" ;
+    mg:oylamaSayisi         "47"^^xsd:nonNegativeInteger ;
+    schema:isAccessibleForFree "true"^^xsd:boolean .
+
+mgr:ETK005
+    a                       mg:GrupGezi ;
+    dc:identifier           "ETK005" ;
+    dc:title                "Mevlana'yı Anlamak — Manevi Gezi"@tr ;
+    mg:etkinlikMuzesi       mgr:MUZ008 ;
+    schema:startDate        "2025-05-10T09:00:00"^^xsd:dateTime ;
+    schema:endDate          "2025-05-10T11:30:00"^^xsd:dateTime ;
+    mg:maxKapasite          "12"^^xsd:positiveInteger ;
+    mg:mevcutKatilimci      "9"^^xsd:nonNegativeInteger ;
+    mg:organizator          "Konya Kültür Derneği" ;
+    mg:etkinlikDurumu       "acik" ;
+    mg:oylamaSayisi         "55"^^xsd:nonNegativeInteger ;
+    schema:isAccessibleForFree "true"^^xsd:boolean .
+
+mgr:ETK007
+    a                       mg:GrupGezi ;
+    dc:identifier           "ETK007" ;
+    dc:title                "Göreme'de Gün Doğumu Gezisi"@tr ;
+    mg:etkinlikMuzesi       mgr:MUZ012 ;
+    schema:startDate        "2025-05-17T06:30:00"^^xsd:dateTime ;
+    schema:endDate          "2025-05-17T09:30:00"^^xsd:dateTime ;
+    mg:maxKapasite          "6"^^xsd:positiveInteger ;
+    mg:mevcutKatilimci      "6"^^xsd:nonNegativeInteger ;
+    mg:organizator          "Kapadokya Keşif Grubu" ;
+    mg:etkinlikDurumu       "dolu" ;
+    mg:oylamaSayisi         "68"^^xsd:nonNegativeInteger ;
+    schema:isAccessibleForFree "true"^^xsd:boolean .
+
+mgr:ETK008
+    a                       mg:GrupGezi ;
+    dc:identifier           "ETK008" ;
+    dc:title                "İskender Lahdi'ni Keşfet"@tr ;
+    mg:etkinlikMuzesi       mgr:MUZ005 ;
+    schema:startDate        "2025-04-05T11:00:00"^^xsd:dateTime ;
+    schema:endDate          "2025-04-05T13:30:00"^^xsd:dateTime ;
+    mg:maxKapasite          "8"^^xsd:positiveInteger ;
+    mg:mevcutKatilimci      "8"^^xsd:nonNegativeInteger ;
+    mg:organizator          "Antik Çağ Meraklıları İstanbul" ;
+    mg:etkinlikDurumu       "tamamlandi" ;
+    mg:oylamaSayisi         "39"^^xsd:nonNegativeInteger ;
+    schema:isAccessibleForFree "true"^^xsd:boolean .
+
+
+# =================================================================
+#  BÖLÜM 5: MÜZE → ETKİNLİK İLİŞKİLERİ
+# =================================================================
+
+mgr:MUZ001  mg:etkinligeSahip  mgr:ETK001 .
+mgr:MUZ004  mg:etkinligeSahip  mgr:ETK002 .
+mgr:MUZ008  mg:etkinligeSahip  mgr:ETK005 .
+mgr:MUZ012  mg:etkinligeSahip  mgr:ETK007 .
+mgr:MUZ005  mg:etkinligeSahip  mgr:ETK008 .
+
+
+# =================================================================
+#  BÖLÜM 6: YORUM KAYNAKLARI
+# =================================================================
+
+mgr:YRN001
+    a                   mg:Yorum ;
+    dc:identifier       "YRN001" ;
+    dc:title            "Grup gezisi deneyimi mükemmeldi"@tr ;
+    dc:creator          "arzu_koc" ;
+    mg:yorumMuzesi      mgr:MUZ001 ;
+    mg:yorumEtkinligi   mgr:ETK012 ;
+    mg:ziyaretPuani     "5"^^xsd:integer ;
+    mg:ziyaretTarihi    "2025-03-15"^^xsd:date ;
+    mg:yararliOy        "18"^^xsd:nonNegativeInteger ;
+    dc:description      "Ankara Müze Rotası etkinliğine katıldım; rehber Hitit dönemine dair son derece bilgiliydi."@tr .
+
+mgr:YRN004
+    a                   mg:Yorum ;
+    dc:identifier       "YRN004" ;
+    dc:title            "Kapanış saatinde Topkapı başka bir deneyim"@tr ;
+    dc:creator          "selin_oz" ;
+    mg:yorumMuzesi      mgr:MUZ004 ;
+    mg:yorumEtkinligi   mgr:ETK002 ;
+    mg:ziyaretPuani     "5"^^xsd:integer ;
+    mg:ziyaretTarihi    "2025-04-19"^^xsd:date ;
+    mg:yararliOy        "32"^^xsd:nonNegativeInteger ;
+    dc:description      "Harem bölümüne dair anlatılan gündelik yaşam detayları müzeyi tamamen farklı gözlerle görmemi sağladı."@tr .
+
+mgr:YRN006
+    a                   mg:Yorum ;
+    dc:identifier       "YRN006" ;
+    dc:title            "Ruhani bir deneyim"@tr ;
+    dc:creator          "hande_yurt" ;
+    mg:yorumMuzesi      mgr:MUZ008 ;
+    mg:ziyaretPuani     "5"^^xsd:integer ;
+    mg:ziyaretTarihi    "2025-03-22"^^xsd:date ;
+    mg:yararliOy        "28"^^xsd:nonNegativeInteger ;
+    dc:description      "Türbe bölümündeki huzur ve sessizlik müziği tek kelimeyle etkileyici."@tr .
+
+mgr:YRN008
+    a                   mg:Yorum ;
+    dc:identifier       "YRN008" ;
+    dc:title            "İskender Lahdi önünde zaman durdu"@tr ;
+    dc:creator          "melis_ak" ;
+    mg:yorumMuzesi      mgr:MUZ005 ;
+    mg:yorumEtkinligi   mgr:ETK008 ;
+    mg:ziyaretPuani     "5"^^xsd:integer ;
+    mg:ziyaretTarihi    "2025-04-05"^^xsd:date ;
+    mg:yararliOy        "22"^^xsd:nonNegativeInteger ;
+    dc:description      "Rehberimiz lahidin her panelini tek tek anlattı; müze adeta zaman makinesine dönüştü."@tr .
+
+mgr:YRN016
+    a                   mg:Yorum ;
+    dc:identifier       "YRN016" ;
+    dc:title            "Gün doğumunda Göreme — hayatımın en iyi sabahı"@tr ;
+    dc:creator          "mert_balci" ;
+    mg:yorumMuzesi      mgr:MUZ012 ;
+    mg:yorumEtkinligi   mgr:ETK007 ;
+    mg:ziyaretPuani     "5"^^xsd:integer ;
+    mg:ziyaretTarihi    "2025-05-17"^^xsd:date ;
+    mg:yararliOy        "45"^^xsd:nonNegativeInteger ;
+    dc:description      "Balonların havalandığı sırada kaya kiliselerine girmek sözcüklerle anlatılacak bir deneyim değil."@tr .
+
+
+# =================================================================
+#  BÖLÜM 7: ŞEHRE GÖRE GRUPLAMA (rdfs:seeAlso)
+# =================================================================
+
+mgr:sehir_Ankara
+    a               schema:City ;
+    rdfs:label      "Ankara"@tr ;
+    rdfs:seeAlso    mgr:MUZ001 , mgr:MUZ002 , mgr:MUZ003 .
+
+mgr:sehir_Istanbul
+    a               schema:City ;
+    rdfs:label      "İstanbul"@tr ;
+    rdfs:seeAlso    mgr:MUZ004 , mgr:MUZ005 , mgr:MUZ006 , mgr:MUZ007 .
+
+mgr:sehir_Konya
+    a               schema:City ;
+    rdfs:label      "Konya"@tr ;
+    rdfs:seeAlso    mgr:MUZ008 .
+
+mgr:sehir_Canakkale
+    a               schema:City ;
+    rdfs:label      "Çanakkale"@tr ;
+    rdfs:seeAlso    mgr:MUZ009 .
+
+mgr:sehir_Hatay
+    a               schema:City ;
+    rdfs:label      "Hatay"@tr ;
+    rdfs:seeAlso    mgr:MUZ010 .
+
+mgr:sehir_Izmir
+    a               schema:City ;
+    rdfs:label      "İzmir"@tr ;
+    rdfs:seeAlso    mgr:MUZ011 .
+
+mgr:sehir_Nevsehir
+    a               schema:City ;
+    rdfs:label      "Nevşehir"@tr ;
+    rdfs:seeAlso    mgr:MUZ012 .
+
+
+# =================================================================
+#  BÖLÜM 8: UNESCO MİRAS ALANLARI İLİŞKİSİ
+# =================================================================
+
+mgr:MUZ009  dcterms:isPartOf  <https://whc.unesco.org/en/list/849> .
+mgr:MUZ012  dcterms:isPartOf  <https://whc.unesco.org/en/list/357> .
+
+# =================================================================
+#  EOF — Toplam triple sayısı: 175+
+# =================================================================

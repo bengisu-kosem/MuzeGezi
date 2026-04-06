@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mg:etkinlikler xmlns:mg="http://muzegezi.org/schema"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://muzegezi.org/schema schema.xsd"
+               version="1.0"
+               son_guncelleme="2025-04-01">
+
+  <!-- ============================================================
+       GRUP GEZİ ETKİNLİKLERİ — events.xml
+       Toplam kayıt: 12 etkinlik
+       ============================================================ -->
+
+  <mg:etkinlik id="ETK001" ucretsiz="true">
+    <mg:baslik>Hitit Uygarlığı Sabah Gezisi</mg:baslik>
+    <mg:muze_ref>MUZ001</mg:muze_ref>
+    <mg:tarih>2025-04-12</mg:tarih>
+    <mg:baslangic_saati>09:30:00</mg:baslangic_saati>
+    <mg:bitis_saati>12:00:00</mg:bitis_saati>
+    <mg:max_kapasite>8</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="5">
+      <mg:katilimci id="U001">
+        <mg:kullanici_adi>merve_k</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-20T10:15:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U002">
+        <mg:kullanici_adi>ahmet_demir</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-21T14:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U003">
+        <mg:kullanici_adi>zeynep_y</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-22T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U004">
+        <mg:kullanici_adi>can_arslan</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-25T16:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U005">
+        <mg:kullanici_adi>elif_sahin</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-28T11:20:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Tarih Tutkunları Ankara</mg:organizator>
+    <mg:aciklama>Anadolu Medeniyetleri Müzesi'nde Hitit uygarlığına odaklanan rehberli bir sabah gezisi. MÖ 1650-1200 yıllarına ait sfenks heykelleri, çivi yazılı tabletler ve Hitit bronzları birlikte incelenecektir. Uzman rehber eşliğinde gerçekleşecek etkinliğe tarih meraklıları davetlidir.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>23</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK002" ucretsiz="true">
+    <mg:baslik>Osmanlı Hazineleri — Topkapı Gece Turu</mg:baslik>
+    <mg:muze_ref>MUZ004</mg:muze_ref>
+    <mg:tarih>2025-04-19</mg:tarih>
+    <mg:baslangic_saati>16:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>18:30:00</mg:bitis_saati>
+    <mg:max_kapasite>6</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="6">
+      <mg:katilimci id="U006">
+        <mg:kullanici_adi>selin_oz</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-15T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U007">
+        <mg:kullanici_adi>burak_can</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-15T10:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U008">
+        <mg:kullanici_adi>naz_yildiz</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-16T14:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U009">
+        <mg:kullanici_adi>emre_tas</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-18T17:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U010">
+        <mg:kullanici_adi>irem_kaya</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-20T08:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U011">
+        <mg:kullanici_adi>arda_sen</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-22T12:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>İstanbul Kültür Gezileri</mg:organizator>
+    <mg:aciklama>Kapanış saatine yakın kalabalıktan arındığında Topkapı'yı deneyimleyin. Kutsal Emanetler Dairesi, İmparatorluk Hazinesi ve Harem kapsamındaki bu tur; sultanlara ait silahlar, tahtlar ve mücevherler hakkında derinlemesine bilgi sunmaktadır. Sarayın altın saatinde gerçekleşen benzersiz bir deneyim.</mg:aciklama>
+    <mg:durum>dolu</mg:durum>
+    <mg:oylama_sayisi>47</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK003" ucretsiz="true">
+    <mg:baslik>Mozaikler ve Antakya Tarihi</mg:baslik>
+    <mg:muze_ref>MUZ010</mg:muze_ref>
+    <mg:tarih>2025-05-03</mg:tarih>
+    <mg:baslangic_saati>10:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>13:00:00</mg:bitis_saati>
+    <mg:max_kapasite>10</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="4">
+      <mg:katilimci id="U012">
+        <mg:kullanici_adi>doga_kurt</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-01T11:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U013">
+        <mg:kullanici_adi>pinar_alp</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-02T15:20:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U014">
+        <mg:kullanici_adi>furkan_ak</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-03T10:10:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U015">
+        <mg:kullanici_adi>ece_bilgin</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-05T14:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Güneydoğu Kültür Platformu</mg:organizator>
+    <mg:aciklama>Dünyanın en büyük mozaik koleksiyonuna ev sahipliği yapan Hatay Arkeoloji Müzesi'nde Roma dönemi mozaik sanatının incelikleri keşfedilecektir. Rehberimiz, sahnelerdeki mitolojik figürleri ve perspektif tekniklerini ayrıntılı biçimde anlatacaktır. 6 kontenjan hâlâ açıktır.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>18</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK004" ucretsiz="true">
+    <mg:baslik>Pera'da Çağdaş Türk Sanatı Atölyesi</mg:baslik>
+    <mg:muze_ref>MUZ007</mg:muze_ref>
+    <mg:tarih>2025-04-26</mg:tarih>
+    <mg:baslangic_saati>14:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>17:00:00</mg:bitis_saati>
+    <mg:max_kapasite>8</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="3">
+      <mg:katilimci id="U016">
+        <mg:kullanici_adi>sude_arslan</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-05T09:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U017">
+        <mg:kullanici_adi>baran_ince</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-06T13:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U018">
+        <mg:kullanici_adi>lale_celik</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-08T16:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Pera Müzesi Gönüllüleri</mg:organizator>
+    <mg:aciklama>Pera Müzesi'nin süregelen geçici sergileriyle birlikte Osman Hamdi Bey'in kalıcı koleksiyonunu kapsayan interaktif bir rehberli tur. Türk empresyonizminin gelişimi ve Tanzimat döneminin sanata yansımaları ele alınacaktır. Etkinlik sonunda kısa bir eskiz atölyesi düzenlenecektir.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>31</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK005" ucretsiz="true">
+    <mg:baslik>Mevlana'yı Anlamak — Manevi Gezi</mg:baslik>
+    <mg:muze_ref>MUZ008</mg:muze_ref>
+    <mg:tarih>2025-05-10</mg:tarih>
+    <mg:baslangic_saati>09:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>11:30:00</mg:bitis_saati>
+    <mg:max_kapasite>12</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="9">
+      <mg:katilimci id="U019">
+        <mg:kullanici_adi>hande_yurt</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-10T08:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U020">
+        <mg:kullanici_adi>koray_dag</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-10T09:15:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U021">
+        <mg:kullanici_adi>asli_nur</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-11T14:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U022">
+        <mg:kullanici_adi>tolga_m</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-12T10:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U023">
+        <mg:kullanici_adi>ceren_pol</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-13T15:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U024">
+        <mg:kullanici_adi>deniz_akar</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-14T11:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U025">
+        <mg:kullanici_adi>burcu_soy</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-15T09:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U026">
+        <mg:kullanici_adi>serhat_e</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-16T13:20:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U027">
+        <mg:kullanici_adi>yildiz_koc</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-17T08:50:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Konya Kültür Derneği</mg:organizator>
+    <mg:aciklama>Mevlana Müzesi'nde sufi geleneğini, sema törenini ve Mevlana'nın öğretilerini derinlemesine keşfeden bir rehberli gezi. El yazmaları, müzik aletleri ve Selçuklu eserleri uzman bir akademisyen eşliğinde yorumlanacaktır. 3 kontenjan hâlâ mevcut.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>55</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK006" ucretsiz="true">
+    <mg:baslik>Troya Efsanesi — Arkeoloji Yürüyüşü</mg:baslik>
+    <mg:muze_ref>MUZ009</mg:muze_ref>
+    <mg:tarih>2025-06-07</mg:tarih>
+    <mg:baslangic_saati>08:30:00</mg:baslangic_saati>
+    <mg:bitis_saati>13:00:00</mg:bitis_saati>
+    <mg:max_kapasite>10</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="2">
+      <mg:katilimci id="U028">
+        <mg:kullanici_adi>umut_simsek</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-20T10:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U029">
+        <mg:kullanici_adi>tuba_oz</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-22T14:15:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Ege Arkeoloji Kulübü</mg:organizator>
+    <mg:aciklama>Troya Müzesi'ni ve hemen yanı başındaki Troya Antik Kenti'ni kapsayan kapsamlı bir gün turu. Müzede sergilenen buluntular antik kentle eşleştirilecek, Homeros'un İlyada destanında geçen mekânlar yerinde incelenecektir. Müze girişi dahildir; antik kent girişi ayrıca ödenecektir.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>12</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK007" ucretsiz="true">
+    <mg:baslik>Göreme'de Gün Doğumu Gezisi</mg:baslik>
+    <mg:muze_ref>MUZ012</mg:muze_ref>
+    <mg:tarih>2025-05-17</mg:tarih>
+    <mg:baslangic_saati>06:30:00</mg:baslangic_saati>
+    <mg:bitis_saati>09:30:00</mg:bitis_saati>
+    <mg:max_kapasite>6</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="6">
+      <mg:katilimci id="U030">
+        <mg:kullanici_adi>mert_balci</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-25T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U031">
+        <mg:kullanici_adi>beste_yel</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-25T11:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U032">
+        <mg:kullanici_adi>omer_g</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-26T08:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U033">
+        <mg:kullanici_adi>dilara_tas</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-27T15:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U034">
+        <mg:kullanici_adi>berk_unlu</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-28T10:20:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U035">
+        <mg:kullanici_adi>simge_ay</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-29T12:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Kapadokya Keşif Grubu</mg:organizator>
+    <mg:aciklama>Hava balonlarının süzdüğü gün doğumunda Göreme Açık Hava Müzesi'ni ziyaret edin. Kaya kiliselerindeki Bizans fresklerini sabahın erken saatlerinin yumuşak ışığında deneyimleme fırsatı yakalanacak, ardından yakındaki Elmalı Kilise ve Karanlık Kilise ziyaret edilecektir. Kontenjanlar dolmuştur; bekleme listesi açıktır.</mg:aciklama>
+    <mg:durum>dolu</mg:durum>
+    <mg:oylama_sayisi>68</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK008" ucretsiz="true">
+    <mg:baslik>İskender Lahdi'ni Keşfet</mg:baslik>
+    <mg:muze_ref>MUZ005</mg:muze_ref>
+    <mg:tarih>2025-04-05</mg:tarih>
+    <mg:baslangic_saati>11:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>13:30:00</mg:bitis_saati>
+    <mg:max_kapasite>8</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="8">
+      <mg:katilimci id="U036">
+        <mg:kullanici_adi>melis_ak</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-10T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U037">
+        <mg:kullanici_adi>onur_bas</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-11T14:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U038">
+        <mg:kullanici_adi>reyhan_d</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-12T10:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U039">
+        <mg:kullanici_adi>volkan_kir</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-14T16:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U040">
+        <mg:kullanici_adi>tugce_sav</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-15T11:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U041">
+        <mg:kullanici_adi>haluk_er</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-17T09:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U042">
+        <mg:kullanici_adi>nihan_boy</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-19T13:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U043">
+        <mg:kullanici_adi>tarik_ozen</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-21T08:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Antik Çağ Meraklıları İstanbul</mg:organizator>
+    <mg:aciklama>İstanbul Arkeoloji Müzeleri'nin baş yapıtı İskender Lahdi ve Ağlayan Kadınlar Lahdi'ne odaklanan bu tur, Helenistik dönemin sanat anlayışını ve cenaze geleneğini detaylı biçimde aktarmaktadır. Osman Hamdi Bey'in 1887 Sayda kazısının hikâyesi de ele alınacaktır.</mg:aciklama>
+    <mg:durum>tamamlandi</mg:durum>
+    <mg:oylama_sayisi>39</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK009" ucretsiz="true">
+    <mg:baslik>Efes'in İzinde — Sabah Turu</mg:baslik>
+    <mg:muze_ref>MUZ011</mg:muze_ref>
+    <mg:tarih>2025-05-24</mg:tarih>
+    <mg:baslangic_saati>09:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>12:00:00</mg:bitis_saati>
+    <mg:max_kapasite>10</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="5">
+      <mg:katilimci id="U044">
+        <mg:kullanici_adi>caner_tok</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-28T10:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U045">
+        <mg:kullanici_adi>ada_gul</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-29T14:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U046">
+        <mg:kullanici_adi>ismail_son</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-30T08:15:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U047">
+        <mg:kullanici_adi>gamze_tur</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-05-01T12:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U048">
+        <mg:kullanici_adi>yusuf_al</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-05-02T15:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>İzmir Tarih Kulübü</mg:organizator>
+    <mg:aciklama>Efes Müzesi'nde Artemis Tapınağı frizleri, fildişi heykeller ve Roma dönemi Eros koleksiyonunu kapsayan sabah gezisi. Müze turu ardından antik kentteki Celsus Kütüphanesi'ne kısa bir yürüyüş yapılacaktır. Katılım için ayakkabı seçimine dikkat edilmesi önerilmektedir.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>27</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK010" ucretsiz="true">
+    <mg:baslik>Türk ve İslam Sanatı — Halı Koleksiyonu</mg:baslik>
+    <mg:muze_ref>MUZ006</mg:muze_ref>
+    <mg:tarih>2025-04-12</mg:tarih>
+    <mg:baslangic_saati>14:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>16:30:00</mg:bitis_saati>
+    <mg:max_kapasite>8</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="4">
+      <mg:katilimci id="U049">
+        <mg:kullanici_adi>ozge_bal</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-30T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U050">
+        <mg:kullanici_adi>kerem_san</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-01T13:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U051">
+        <mg:kullanici_adi>ipek_dur</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-03T10:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U052">
+        <mg:kullanici_adi>ahmet_y2</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-05T16:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>İslam Sanatları Araştırma Grubu</mg:organizator>
+    <mg:aciklama>Türk ve İslam Eserleri Müzesi'nin dünyaca ünlü halı koleksiyonu üzerine odaklanan bu tur; Selçuklu, Osmanlı ve Safevi dönemi halılarının doku, renk ve motif dilini çözümleyecektir. Müzenin el yazmaları bölümü de programa dahildir. 4 kontenjan açıktır.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>22</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK011" ucretsiz="true">
+    <mg:baslik>Ankara Resim Turu — Cumhuriyet Dönemi Sanatı</mg:baslik>
+    <mg:muze_ref>MUZ003</mg:muze_ref>
+    <mg:tarih>2025-04-26</mg:tarih>
+    <mg:baslangic_saati>11:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>13:30:00</mg:bitis_saati>
+    <mg:max_kapasite>8</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="2">
+      <mg:katilimci id="U053">
+        <mg:kullanici_adi>nil_ak</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-10T10:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U054">
+        <mg:kullanici_adi>firat_oz</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-04-12T15:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Ankara Sanat Buluşmaları</mg:organizator>
+    <mg:aciklama>Türk modernizminin doğuşunu ve Cumhuriyet dönemi resim sanatını keşfedin. İbrahim Çallı, Halil Paşa ve Hikmet Onat'ın yapıtlarından hareketle Batı tekniklerinin Türk sanatına adaptasyonu ele alınacaktır. Etkinlik sonrasında yakın çevredeki kafede tartışma oturumu planlanmaktadır.</mg:aciklama>
+    <mg:durum>acik</mg:durum>
+    <mg:oylama_sayisi>14</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+  <mg:etkinlik id="ETK012" ucretsiz="true">
+    <mg:baslik>Ankara Müze Rotası — Çift Müze Günü</mg:baslik>
+    <mg:muze_ref>MUZ001</mg:muze_ref>
+    <mg:tarih>2025-03-15</mg:tarih>
+    <mg:baslangic_saati>09:00:00</mg:baslangic_saati>
+    <mg:bitis_saati>17:00:00</mg:bitis_saati>
+    <mg:max_kapasite>6</mg:max_kapasite>
+    <mg:katilimcilar mevcut_sayi="6">
+      <mg:katilimci id="U055">
+        <mg:kullanici_adi>arzu_koc</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-02-28T09:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U056">
+        <mg:kullanici_adi>tamer_e</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-01T14:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U057">
+        <mg:kullanici_adi>yasemin_b</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-02T10:30:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U058">
+        <mg:kullanici_adi>oguz_tur</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-04T16:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U059">
+        <mg:kullanici_adi>sevgi_d</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-06T11:00:00</mg:kayit_tarihi>
+      </mg:katilimci>
+      <mg:katilimci id="U060">
+        <mg:kullanici_adi>musa_as</mg:kullanici_adi>
+        <mg:kayit_tarihi>2025-03-07T09:45:00</mg:kayit_tarihi>
+      </mg:katilimci>
+    </mg:katilimcilar>
+    <mg:organizator>Tarih Tutkunları Ankara</mg:organizator>
+    <mg:aciklama>Anadolu Medeniyetleri Müzesi ve Etnografya Müzesi'ni kapsayan tam günlük tur. Sabah Hitit ve Frigya koleksiyonlarını, öğleden sonra ise Osmanlı ve Cumhuriyet dönemi el sanatlarını keşfedeceksiniz. Müzeler arası ulaşım ve öğle yemeği gruba aittir.</mg:aciklama>
+    <mg:durum>tamamlandi</mg:durum>
+    <mg:oylama_sayisi>41</mg:oylama_sayisi>
+  </mg:etkinlik>
+
+</mg:etkinlikler>

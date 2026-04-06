@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mg:yorumlar xmlns:mg="http://muzegezi.org/schema"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://muzegezi.org/schema schema.xsd"
+             version="1.0"
+             son_guncelleme="2025-04-01">
+
+  <!-- ============================================================
+       KULLANICI YORUMLARI — reviews.xml
+       Toplam kayıt: 20 yorum
+       ============================================================ -->
+
+  <mg:yorum id="YRN001" onaylandi="true">
+    <mg:muze_ref>MUZ001</mg:muze_ref>
+    <mg:etkinlik_ref>ETK012</mg:etkinlik_ref>
+    <mg:yazar>arzu_koc</mg:yazar>
+    <mg:baslik>Grup gezisi deneyimi mükemmeldi</mg:baslik>
+    <mg:icerik>Ankara Müze Rotası etkinliğine katıldım ve gerçekten unutulmaz bir gün geçirdim. Anadolu Medeniyetleri Müzesi'ndeki rehberimiz Hitit dönemine dair son derece bilgiliydi; standart müze ziyaretlerinde duymadığınız ayrıntıları aktardı. Özellikle sfenks heykeli önündeki açıklama çok etkileyiciydi. Grup sayısının az olması sayesinde her sorumuza vakit ayrıldı.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-15</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-16T19:30:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>18</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN002" onaylandi="true">
+    <mg:muze_ref>MUZ001</mg:muze_ref>
+    <mg:yazar>cem_ak</mg:yazar>
+    <mg:baslik>Dünyanın en iyi arkeoloji müzelerinden biri</mg:baslik>
+    <mg:icerik>Yıllardır Ankara'da yaşıyorum ama bu müzeyi hakkıyla ziyaret etmemiştim. Hitit koleksiyonu gerçekten nefes kesici. Güneş kursu ve kral heykelcikleri görülmeye değer. Müzenin binası da tarihi ahşap bedestenden dönüştürülmüş; mimari başlı başına ilgi çekici. Tek eleştirim bilet kuyruklarının fazla uzaması. Sabah erkenden gitmenizi öneririm.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-02-10</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-02-11T10:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>24</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN003" onaylandi="true">
+    <mg:muze_ref>MUZ001</mg:muze_ref>
+    <mg:yazar>fatma_b</mg:yazar>
+    <mg:baslik>Sergi sıralaması biraz kafa karıştırıcı</mg:baslik>
+    <mg:icerik>Koleksiyon açısından inanılmaz zengin bir müze. Frigya dönemi eserleri özellikle çarpıcı. Ancak sergileme düzeni kronolojik olmadığı için tarihi takip etmek güçleşiyor. Bazı bilgi panolarının Türkçe metinleri çok kısa; yabancı dil seçeneği de eksik. Müze mağazası ise oldukça iyi stoklanmış.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-01-20</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-01-21T14:15:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>11</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN004" onaylandi="true">
+    <mg:muze_ref>MUZ004</mg:muze_ref>
+    <mg:etkinlik_ref>ETK002</mg:etkinlik_ref>
+    <mg:yazar>selin_oz</mg:yazar>
+    <mg:baslik>Kapanış saatinde Topkapı başka bir deneyim</mg:baslik>
+    <mg:icerik>Osmanlı Hazineleri etkinliğine katıldım. Öğleden sonra geç saatte müzede olmak gerçekten farklı bir his verdi; kalabalık azalmıştı ve mekânın büyüsü daha hissedilir oldu. Rehberimiz Harem bölümüne dair anlattığı gündelik yaşam detayları müzeyi tamamen farklı gözlerle görmemi sağladı. Topkapı'yı daha önce defalarca ziyaret ettim ama bu en iyisiydi.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-04-19</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-04-20T09:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>32</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN005" onaylandi="true">
+    <mg:muze_ref>MUZ004</mg:muze_ref>
+    <mg:yazar>levent_c</mg:yazar>
+    <mg:baslik>Zorunlu görülmesi gereken bir yer</mg:baslik>
+    <mg:icerik>Topkapı Sarayı dünyanın en etkileyici müzelerinden biri; buna şüphe yok. Kutsal Emanetler Dairesi ve Hazine bölümleri başlı başına bir deneyim. Ancak bilet fiyatları oldukça yüksek ve kalabalık yönetimi yetersiz; özellikle Harem için ek bilet alınması gerekiyor. Erken rezervasyonu şiddetle tavsiye ederim.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-05</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-06T16:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>19</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN006" onaylandi="true">
+    <mg:muze_ref>MUZ008</mg:muze_ref>
+    <mg:yazar>hande_yurt</mg:yazar>
+    <mg:baslik>Ruhani bir deneyim</mg:baslik>
+    <mg:icerik>Mevlana Müzesi'ni ziyaret etmek sadece tarihi bir yer görmek değil; manevi bir yolculuğa çıkmak gibi. Türbe bölümündeki huzur ve sessizlik müziği tek kelimeyle etkileyici. Selçuklu el yazmaları ve ney koleksiyonu saatlerce incelenebilir. Sabahın erken saatlerinde gitmenizi öneririm; öğleden sonra çok kalabalıklaşıyor.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-22</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-23T11:30:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>28</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN007" onaylandi="true">
+    <mg:muze_ref>MUZ008</mg:muze_ref>
+    <mg:yazar>serhan_m</mg:yazar>
+    <mg:baslik>Konya'nın kalbinde bir hazine</mg:baslik>
+    <mg:icerik>Yurt dışından gelen ziyaretçiler için Mevlana Müzesi Türkiye'nin en temsili mekânlarından biri. Müzeyi besleyen külliyenin mimarisi de ayrıca incelenmeye değer. İngilizce bilgi panolarının yetersizliği bir sorun; yabancı rehberli tur almanız daha verimli olacaktır. Müze bahçesi de son derece bakımlı ve fotoğraf için mükemmel.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-02-14</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-02-15T20:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>15</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN008" onaylandi="true">
+    <mg:muze_ref>MUZ005</mg:muze_ref>
+    <mg:etkinlik_ref>ETK008</mg:etkinlik_ref>
+    <mg:yazar>melis_ak</mg:yazar>
+    <mg:baslik>İskender Lahdi önünde zaman durdu</mg:baslik>
+    <mg:icerik>İstanbul Arkeoloji Müzeleri etkinliğine katıldım ve İskender Lahdi'ni ilk kez bu kadar yakından inceleme fırsatı buldum. Rehberimiz lahidin her panelini tek tek anlattı; savaş sahnelerindeki figürlerin kimliği tartışılırken müze adeta bir zaman makinesine dönüştü. Müzenin bazı salonlarının bakım gerektirdiğini belirtmek isterim ama koleksiyon olağanüstü.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-04-05</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-04-06T18:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>22</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN009" onaylandi="true">
+    <mg:muze_ref>MUZ005</mg:muze_ref>
+    <mg:yazar>gokhan_b</mg:yazar>
+    <mg:baslik>Üç müze bir arada, hepsini görün</mg:baslik>
+    <mg:icerik>İstanbul Arkeoloji Müzeleri aslında üç ayrı binadan oluşuyor: Arkeoloji Müzesi, Eski Şark Eserleri Müzesi ve Çinili Köşk. Çoğu ziyaretçi yalnızca birincisini görüp geçiyor; oysa diğer ikisi de harika. Çinili Köşk Osmanlı çini sanatının en güzel örneklerini barındırıyor. Tüm binalara bir günde yetişmek yorucu; iki günde bölün.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-01-30</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-01-31T12:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>33</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN010" onaylandi="true">
+    <mg:muze_ref>MUZ007</mg:muze_ref>
+    <mg:yazar>sude_arslan</mg:yazar>
+    <mg:baslik>İstanbul'un en özgün özel müzesi</mg:baslik>
+    <mg:icerik>Pera Müzesi hem kalıcı koleksiyonu hem de sürekli değişen uluslararası sergileriyle İstanbul'da başka bir deneyim sunuyor. Kaplumbağa Terbiyecisi tablosunu canlı görmek gerçekten etkileyici. Müze kafesi de oldukça şık ve Beyoğlu manzarasıyla güzel bir mola noktası. Geçici sergileri için sosyal medya hesaplarını takip etmenizi tavsiye ederim.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-04-08</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-04-09T14:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>17</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN011" onaylandi="true">
+    <mg:muze_ref>MUZ007</mg:muze_ref>
+    <mg:yazar>recep_y</mg:yazar>
+    <mg:baslik>Bilet fiyatı uygun, içerik zengin</mg:baslik>
+    <mg:icerik>Pera Müzesi'ni diğer İstanbul müzeleriyle kıyaslandığında makul bir bilet fiyatıyla hem kalıcı hem geçici sergileri görebiliyorsunuz. Bina 19. yüzyıl otel yapısından dönüştürülmüş; mimari ayrıntılar da ilgi çekici. Cuma akşamları saat 22:00'ye kadar açık olması çalışanlar için büyük kolaylık.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-15</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-16T21:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>9</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN012" onaylandi="true">
+    <mg:muze_ref>MUZ009</mg:muze_ref>
+    <mg:yazar>beste_c</mg:yazar>
+    <mg:baslik>Modern mimariyle antik tarih iç içe</mg:baslik>
+    <mg:icerik>Troya Müzesi 2018'de açılmış ve hem mimari hem sergileme tasarımı açısından Türkiye'deki en iyi müze deneyimlerinden birini sunuyor. İnteraktif paneller ve dokunmatik ekranlar çocuklar için müzeyi çok daha erişilebilir kılıyor. Yanındaki Troya Antik Kenti ile birlikte tam bir gün planlamanız şart. Ahşap Truva Atı replikası da fotoğraf için vazgeçilmez.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-28</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-29T15:30:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>26</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN013" onaylandi="true">
+    <mg:muze_ref>MUZ009</mg:muze_ref>
+    <mg:yazar>alper_k</mg:yazar>
+    <mg:baslik>Antik kenti görmek için de tam gün ayırın</mg:baslik>
+    <mg:icerik>Müze tek başına 2 saat sürerken antik kent 3-4 saat istiyor. Her ikisi için de erken gidin, güneş tepede iken çok yorucu oluyor. Müzedeki katman modeli (Troy I'den Troy IX'a) bence müzenin en eğitici kısmı. Yeterince tanıtılmıyor ama Çanakkale'nin bu bölgesi gerçekten olağanüstü.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-02-20</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-02-21T10:30:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>14</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN014" onaylandi="true">
+    <mg:muze_ref>MUZ010</mg:muze_ref>
+    <mg:yazar>doga_kurt</mg:yazar>
+    <mg:baslik>Mozaikler için Hatay şart</mg:baslik>
+    <mg:icerik>Hatay Arkeoloji Müzesi mozaik koleksiyonu söz konusu olduğunda dünyada eşi bulunmaz bir yer. Roma dönemi taban mozaikleri bu kadar büyük ve iyi korunmuş hâlde başka bir müzede göremezsiniz. Rehbersiz gitmek koleksiyonu hakkıyla değerlendirmenizi zorlaştırıyor; mutlaka sesli rehber kiralayın ya da bir tur düzenleyin. Antakya şehrinin kendisi de gezilmeye değer.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-01-12</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-01-13T17:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>30</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN015" onaylandi="true">
+    <mg:muze_ref>MUZ011</mg:muze_ref>
+    <mg:yazar>caner_tok</mg:yazar>
+    <mg:baslik>Efes Müzesi antik kentin en iyi tamamlayıcısı</mg:baslik>
+    <mg:icerik>Efes Antik Kenti'ni gezmeden önce müzeyi ziyaret etmenizi kesinlikle tavsiye ederim; kazıdan çıkarılan eserleri yerinde görmek her şeyi anlam ifade ettiriyor. Artemis heykelleri ve fildişi friz başlı başına görülmeye değer. Müze küçük görünse de içeriği yoğun; iyi niyetle girin, 2 saatte çıkamazsınız.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-10</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-11T09:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>21</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN016" onaylandi="true">
+    <mg:muze_ref>MUZ012</mg:muze_ref>
+    <mg:etkinlik_ref>ETK007</mg:etkinlik_ref>
+    <mg:yazar>mert_balci</mg:yazar>
+    <mg:baslik>Gün doğumunda Göreme — hayatımın en iyi sabahı</mg:baslik>
+    <mg:icerik>Göreme Açık Hava Müzesi etkinliğine katıldım. Saat 06:30'da orada olmak için erken kalkmak başlı başına bir mücadeleydi ama değdi. Balonların havalandığı sırada kaya kiliselerine girmek sözcüklerle anlatılacak bir deneyim değil. Karanlik Kilise'deki freskler bu ışıkta neredeyse hareketli görünüyordu. Bu etkinliği düzenleyen herkese teşekkür ederim.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-05-17</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-05-18T10:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>45</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN017" onaylandi="true">
+    <mg:muze_ref>MUZ012</mg:muze_ref>
+    <mg:yazar>turkan_s</mg:yazar>
+    <mg:baslik>UNESCO miras alanı olmayı hak ediyor</mg:baslik>
+    <mg:icerik>Göreme Açık Hava Müzesi ziyaret ettiğim en özgün mekânlardan biri. Kaya içine oyulmuş kiliseler ve yüzyıllarca korunmuş freskler gerçekten büyülüyor. Ancak bazı yapıların koruma altına alınması gerekiyor; ziyaretçi yoğunluğu freskler için ciddi bir tehdit. Sabah erken ya da Kasım-Mart döneminde gitmenizi öneririm.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-02-08</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-02-09T13:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>20</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN018" onaylandi="true">
+    <mg:muze_ref>MUZ006</mg:muze_ref>
+    <mg:yazar>ozge_bal</mg:yazar>
+    <mg:baslik>İslam sanatının en kapsamlı koleksiyonu</mg:baslik>
+    <mg:icerik>Türk ve İslam Eserleri Müzesi bu kadar gözden kaçmamalı. Sultanahmet Meydanı'na bu kadar yakın olmasına rağmen Topkapı ve Ayasofya gölgesinde kalıyor. İbrahim Paşa Sarayı'nın kendisi de tarihi bir yapıt; içindeki halı ve el yazması koleksiyonu ise bir sanat tarihçisinin cenneti. Bilet fiyatı değer için son derece makul.</mg:icerik>
+    <mg:puan>5</mg:puan>
+    <mg:ziyaret_tarihi>2025-04-02</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-04-03T16:30:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>16</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN019" onaylandi="true">
+    <mg:muze_ref>MUZ002</mg:muze_ref>
+    <mg:yazar>tamer_e</mg:yazar>
+    <mg:baslik>Ankara'nın gizli hazinesi</mg:baslik>
+    <mg:icerik>Ankara Etnografya Müzesi çoğu Ankaralı tarafından yeterince tanınmıyor. Osmanlı dönemi silah koleksiyonu, nakışlı kumaşlar ve el işleri son derece etkileyici. Müzenin Atatürk'ün cenazesine ev sahipliği yapması da önemli bir tarihi anlam katıyor. Biraz bakıma ihtiyaç duyan salonlar var ama genel itibarıyla değerli bir ziyaret.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-03-15</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-03-16T11:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>12</mg:yararli_oy>
+  </mg:yorum>
+
+  <mg:yorum id="YRN020" onaylandi="true">
+    <mg:muze_ref>MUZ003</mg:muze_ref>
+    <mg:yazar>nil_ak</mg:yazar>
+    <mg:baslik>Türk modernizmini anlamak isteyenlere şart</mg:baslik>
+    <mg:icerik>Ankara Resim ve Heykel Müzesi, Cumhuriyet döneminin sanatçılarını ve yapıtlarını bir arada sunan değerli bir koleksiyona sahip. İbrahim Çallı ve Hikmet Onat'ın eserleri Batı etkisi ile Türk modernizmi arasındaki dengeyi güzel yansıtıyor. Mekân biraz küçük ve ziyaretçi bilgilendirmesi yetersiz; yine de Ankara'ya gelenlerin mutlaka uğraması gereken bir yer.</mg:icerik>
+    <mg:puan>4</mg:puan>
+    <mg:ziyaret_tarihi>2025-04-01</mg:ziyaret_tarihi>
+    <mg:yayinlanma_tarihi>2025-04-02T14:00:00</mg:yayinlanma_tarihi>
+    <mg:yararli_oy>8</mg:yararli_oy>
+  </mg:yorum>
+
+</mg:yorumlar>

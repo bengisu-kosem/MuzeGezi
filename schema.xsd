@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://muzegezi.org/schema"
+           xmlns:mg="http://muzegezi.org/schema"
+           elementFormDefault="qualified">
+
+  <!-- ============================================================
+       MÜZE GEZİ SİSTEMİ — XML ŞEMA TANIMI (XSD)
+       Kapsam: Müzeler, Etkinlikler, Yorumlar
+       Versiyon: 1.0
+       ============================================================ -->
+
+  <!-- ── BASIT TİP TANIMLAMALARI ── -->
+
+  <xs:simpleType name="PuanTipi">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="5"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="KapasiteTipi">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="2"/>
+      <xs:maxInclusive value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MuzeKapasiteTipi">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="50"/>
+      <xs:maxInclusive value="10000"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MuzeTuruTipi">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="arkeoloji"/>
+      <xs:enumeration value="sanat"/>
+      <xs:enumeration value="tarih"/>
+      <xs:enumeration value="bilim"/>
+      <xs:enumeration value="etnografya"/>
+      <xs:enumeration value="saray"/>
+      <xs:enumeration value="karma"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EtkinlikDurumuTipi">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="acik"/>
+      <xs:enumeration value="dolu"/>
+      <xs:enumeration value="tamamlandi"/>
+      <xs:enumeration value="iptal"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ISBNBenzeriIDTipi">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{1,3}[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TelefonTipi">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\+90 [0-9]{3} [0-9]{3} [0-9]{2} [0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ── KARMAŞIK TİP TANIMLAMALARI ── -->
+
+  <xs:complexType name="CalismaGunuTipi">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="acilis" type="xs:time" use="required"/>
+        <xs:attribute name="kapanis" type="xs:time" use="required"/>
+        <xs:attribute name="kapali" type="xs:boolean" default="false"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CalismaGunleriTipi">
+    <xs:sequence>
+      <xs:element name="pazartesi" type="mg:CalismaGunuTipi"/>
+      <xs:element name="sali"      type="mg:CalismaGunuTipi"/>
+      <xs:element name="carsamba"  type="mg:CalismaGunuTipi"/>
+      <xs:element name="persembe"  type="mg:CalismaGunuTipi"/>
+      <xs:element name="cuma"      type="mg:CalismaGunuTipi"/>
+      <xs:element name="cumartesi" type="mg:CalismaGunuTipi"/>
+      <xs:element name="pazar"     type="mg:CalismaGunuTipi"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="GirisBedeliTipi">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="para_birimi" type="xs:string" fixed="TRY" use="required"/>
+        <xs:attribute name="ucretsiz_gun" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="KonumTipi">
+    <xs:sequence>
+      <xs:element name="sehir"    type="xs:string"/>
+      <xs:element name="ilce"     type="xs:string"/>
+      <xs:element name="adres"    type="xs:string"/>
+      <xs:element name="enlem"    type="xs:decimal"/>
+      <xs:element name="boylam"   type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="MuzeTipi">
+    <xs:sequence>
+      <xs:element name="ad"              type="xs:string"/>
+      <xs:element name="tur"             type="mg:MuzeTuruTipi"/>
+      <xs:element name="konum"           type="mg:KonumTipi"/>
+      <xs:element name="telefon"         type="mg:TelefonTipi"/>
+      <xs:element name="website"         type="xs:anyURI"/>
+      <xs:element name="kurulus_yili"    type="xs:gYear"/>
+      <xs:element name="giris_bedeli"    type="mg:GirisBedeliTipi"/>
+      <xs:element name="kapasite"        type="mg:MuzeKapasiteTipi"/>
+      <xs:element name="calisma_gunleri" type="mg:CalismaGunleriTipi"/>
+      <xs:element name="aciklama"        type="xs:string"/>
+      <xs:element name="sergi_sayisi"    type="xs:nonNegativeInteger"/>
+    </xs:sequence>
+    <xs:attribute name="id"       type="mg:ISBNBenzeriIDTipi" use="required"/>
+    <xs:attribute name="aktif"    type="xs:boolean"           default="true"/>
+    <xs:attribute name="onculuk"  type="xs:boolean"           default="false"/>
+  </xs:complexType>
+
+  <xs:complexType name="KatilimciTipi">
+    <xs:sequence>
+      <xs:element name="kullanici_adi" type="xs:string"/>
+      <xs:element name="kayit_tarihi" type="xs:dateTime"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="KatilimcilarTipi">
+    <xs:sequence>
+      <xs:element name="katilimci" type="mg:KatilimciTipi"
+                  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="mevcut_sayi" type="xs:nonNegativeInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="EtkinlikTipi">
+    <xs:sequence>
+      <xs:element name="baslik"          type="xs:string"/>
+      <xs:element name="muze_ref"        type="mg:ISBNBenzeriIDTipi"/>
+      <xs:element name="tarih"           type="xs:date"/>
+      <xs:element name="baslangic_saati" type="xs:time"/>
+      <xs:element name="bitis_saati"     type="xs:time"/>
+      <xs:element name="max_kapasite"    type="mg:KapasiteTipi"/>
+      <xs:element name="katilimcilar"    type="mg:KatilimcilarTipi"/>
+      <xs:element name="organizator"     type="xs:string"/>
+      <xs:element name="aciklama"        type="xs:string"/>
+      <xs:element name="durum"           type="mg:EtkinlikDurumuTipi"/>
+      <xs:element name="oylama_sayisi"   type="xs:nonNegativeInteger"/>
+    </xs:sequence>
+    <xs:attribute name="id"     type="xs:string"  use="required"/>
+    <xs:attribute name="ucretsiz" type="xs:boolean" default="true"/>
+  </xs:complexType>
+
+  <xs:complexType name="YorumTipi">
+    <xs:sequence>
+      <xs:element name="muze_ref"      type="mg:ISBNBenzeriIDTipi"/>
+      <xs:element name="etkinlik_ref"  type="xs:string" minOccurs="0"/>
+      <xs:element name="yazar"         type="xs:string"/>
+      <xs:element name="baslik"        type="xs:string"/>
+      <xs:element name="icerik"        type="xs:string"/>
+      <xs:element name="puan"          type="mg:PuanTipi"/>
+      <xs:element name="ziyaret_tarihi" type="xs:date"/>
+      <xs:element name="yayinlanma_tarihi" type="xs:dateTime"/>
+      <xs:element name="yararli_oy"    type="xs:nonNegativeInteger"/>
+    </xs:sequence>
+    <xs:attribute name="id"        type="xs:string"  use="required"/>
+    <xs:attribute name="onaylandi" type="xs:boolean" default="false"/>
+  </xs:complexType>
+
+  <!-- ── KÖK ELEMENTLER ── -->
+
+  <xs:element name="muzeler">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="muze" type="mg:MuzeTipi"
+                    minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version"        type="xs:string" fixed="1.0"/>
+      <xs:attribute name="son_guncelleme" type="xs:date"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="etkinlikler">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="etkinlik" type="mg:EtkinlikTipi"
+                    minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version"        type="xs:string" fixed="1.0"/>
+      <xs:attribute name="son_guncelleme" type="xs:date"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="yorumlar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="yorum" type="mg:YorumTipi"
+                    minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="version"        type="xs:string" fixed="1.0"/>
+      <xs:attribute name="son_guncelleme" type="xs:date"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
